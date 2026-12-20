@@ -1,0 +1,6 @@
+*.mp4
+.remotion/
+.venv-whisperx/
+node_modules/
+out/
+test/

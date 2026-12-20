@@ -1,0 +1,44 @@
+# Family Style Funnies — house rules
+
+Faceless 2D cartoon comedy channel. Every episode must look and sound the same.
+
+## Owner rules (always follow)
+- Never ask the owner to type API keys or passwords in chat. Name the connector or the secure credential form instead.
+- Never publish or upload anything to YouTube. The owner uploads.
+- Ask before big or irreversible steps.
+- Explain in plain words; the owner is new to YouTube. Fixes come in plain English with timestamps (mm:ss).
+
+## Look
+- Flat 2D cartoon, NOT anime. Thick dark outlines (`K = #1E1A1A`, 3–6px), flat colours, no gradients, soft drop shadows only on UI cards.
+- 1920×1080, 30 fps, MP4 (h264). Fonts: Fredoka 600/700 (titles, labels), Nunito 800 (captions). Fonts are local in `public/fonts`.
+- Characters are drawn in code: `src/characters/characters.tsx`. Never redraw them differently; add poses there.
+
+| Character | Who | Look | Voice (ElevenLabs, model eleven_v3) |
+|---|---|---|---|
+| Jean | wife | straight black bob with bangs, sleepy eyes, lilac sweater `#B9A3D8`, dark leggings, skin `#F0C9A4` | Rho – Stories & Podcast `Obry8zWnqii5oX5Qsllx` |
+| Cee | husband | messy spiky dark-brown hair, big round eyes, green hoodie `#4C9A3C` with white strings, jeans `#3F6FB0`, white sneakers, skin `#E2A46C` | Obinna `ideEOMYLgcyF9rr94ycz` |
+| Trader | market woman | orange gele, green wrapper with yellow stripes, apron | Mama Adunni `QZLbid8N3SmCTwflu4O4` |
+| Gateman | Mr Bayo | navy cap, khaki shirt, moustache | Opsy `fBizZjYTVceAcGl7nSqR` |
+
+Voices live in `voices/cast.json`. Name colours in captions: Jean `#9B85BD`, Cee `#3F8A33`, Trader `#E8762D`, Gateman `#2C3E6B`.
+
+## Episode format
+- 3 s title card ("Family Style Funnies" + episode title) → scenes → 5 s end card with subscribe line + jingle.
+- Yellow place label top-left at each new place. Word-by-word captions at the bottom (spoken word dark, rest grey).
+- Camera: wide at each new place, gentle push-in on the speaker, close-ups on punchlines.
+- New visual per sentence: pose/expression change, overlay (price tag, bubble, phone card), or camera move, timed to the word.
+- Sound: voice at 1.0, effects ~0.6, ambience 0.15–0.25. Effects library in `sfx/`.
+- Voice-over never reads names or line numbers. Emotion tags like `[sad]` go in `tag` and are not spoken.
+
+## Workflow (per episode, in `episodes/epNN-slug/`)
+1. `script.json`: `[{n, who, place, tag?, text}]`.
+2. Voices: ElevenLabs TTS per line → `voice/NN-who.mp3` (key comes from the environment's network secret for api.elevenlabs.io; never in files).
+3. Word timings: `.venv-whisperx/bin/python tools/align.py episodes/epNN-slug` → `timings.json` (aligns against the known script text).
+4. Copy voices to `public/epNN/voice/`. Write `src/episodes/epNN/EpNN.tsx` (staging + beats + effects) using `src/engine/engine.tsx`; register in `src/Root.tsx`.
+5. Check stills: `npx remotion still src/index.ts EpNN out/x.jpg --frame=N --scale=0.5`.
+6. Render: `npx remotion render src/index.ts EpNN episodes/epNN-slug/epNN-slug.mp4 --concurrency=4`.
+
+## Environment notes
+- Remotion uses the preinstalled Chrome (`remotion.config.ts`); remotion.media and Google Fonts are unreachable from the browser.
+- WhisperX: env `HF_HUB_DISABLE_XET=1`, align model `facebook/wav2vec2-base-960h`; NLTK punkt_tab installed manually in `/root/nltk_data`.
+- The cloud container is temporary: the venv and node_modules must be reinstalled in a new session unless a setup script or repo is saved.

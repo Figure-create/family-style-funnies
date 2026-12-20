@@ -1,0 +1,22 @@
+{
+  "Jean": {
+    "voice_id": "Obry8zWnqii5oX5Qsllx",
+    "library_voice": "Rho - Stories & Podcast",
+    "model": "eleven_v3"
+  },
+  "Cee": {
+    "voice_id": "ideEOMYLgcyF9rr94ycz",
+    "library_voice": "Obinna - Clear, Conversational Nigerian",
+    "model": "eleven_v3"
+  },
+  "Trader": {
+    "voice_id": "QZLbid8N3SmCTwflu4O4",
+    "library_voice": "Mama Adunni - Warm Nigerian Storyteller",
+    "model": "eleven_v3"
+  },
+  "Gateman": {
+    "voice_id": "fBizZjYTVceAcGl7nSqR",
+    "library_voice": "Opsy - Harsh, Direct and Matter-of-fact",
+    "model": "eleven_v3"
+  }
+}
