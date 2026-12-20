@@ -44,4 +44,4 @@ Never upload anything to YouTube. Never ask for keys in chat. Do not open pull r
 - Final message in plain words: the title, a one-line idea of the story, the GitHub link to the episode folder, and "ready for you to upload". If anything failed, say exactly what and stop.
 
 ## Note: episode 3 (not in the repo)
-Episode 3, "He Gave Our Christmas Chicken a NAME… Now Nobody Can Cook Him" (Cee names the Christmas chicken "Chairman"), was made on 20 Dec 2026 but could not be saved here. Number new episodes from ep04 and do not repeat that story.
+Episode 3, "He Gave Our Christmas Chicken a NAME… Now Nobody Can Cook Him" (Cee names the Christmas chicken "Chairman"), was made on 20 Dec 2026 but could not be saved here. Episode 4 (Championship Man, Man United) is in the repo. Number new episodes from ep05 and do not repeat either story.
