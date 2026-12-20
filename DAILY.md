@@ -12,6 +12,7 @@ Never upload anything to YouTube. Never ask for keys in chat. Do not open pull r
 
 ## 1. Pick today's topic
 - Use the VidNinjas connector (search_trends / search_youtube) to find what comedy is trending right now: husband-and-wife, siblings, family, money, food, phones, Nigerian everyday life, funny situations.
+- If the VidNinjas tools are not available in this session, choose a proven evergreen family-comedy theme instead (e.g. light bill, generator/NEPA, jollof portions, school fees, borrowed charger, relatives visiting, data subscription, Mummy's soup, Christmas/Sallah visits) and say in the report that trends were not checked.
 - Read `episodes/*/youtube.md` and do not repeat a past topic.
 - Write an ORIGINAL story inspired by the trend's theme. Never copy another creator's skit, jokes, characters or title.
 - Cast: Jean & Cee for couple stories; Tobi (big brother) & Ada (little sister) for sibling stories — the parents can appear too. Extra side characters: reuse Trader/Gateman or draw a new one in the same style (add to `src/characters/characters.tsx`).
