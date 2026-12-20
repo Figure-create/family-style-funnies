@@ -42,3 +42,10 @@ Voices live in `voices/cast.json`. Name colours in captions: Jean `#9B85BD`, Cee
 - Remotion uses the preinstalled Chrome (`remotion.config.ts`); remotion.media and Google Fonts are unreachable from the browser.
 - WhisperX: env `HF_HUB_DISABLE_XET=1`, align model `facebook/wav2vec2-base-960h`; NLTK punkt_tab installed manually in `/root/nltk_data`.
 - The cloud container is temporary: the venv and node_modules must be reinstalled in a new session unless a setup script or repo is saved.
+
+## Starting a new session (restore)
+1. Use the "Family Style Funnies" cloud environment: its setup script installs Remotion and WhisperX into `/opt/fsf`.
+2. Upload `family-style-funnies-backup.zip` and unzip it into `/home/user/family-style-funnies`.
+3. Link the tools: `ln -s /opt/fsf/node_modules node_modules && ln -s /opt/fsf/venv-whisperx .venv-whisperx`
+   (no setup script? run `bash tools/setup.sh` instead).
+4. ElevenLabs key: saved as a network secret on the environment (header `xi-api-key`); if missing, ask via the secure credential form, never in chat.
