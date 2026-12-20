@@ -51,3 +51,9 @@ Voices live in `voices/cast.json`. Name colours in captions: Jean `#9B85BD`, Cee
 3. Link the tools: `ln -s /opt/fsf/node_modules node_modules && ln -s /opt/fsf/venv-whisperx .venv-whisperx`
    (no setup script? run `bash tools/setup.sh` instead).
 4. ElevenLabs key: saved as a network secret on the environment (header `xi-api-key`); if missing, ask via the secure credential form, never in chat.
+
+## Daily episodes (planned)
+- One new ~2.5 min episode a day, ready by **12:00 noon US Central Time** (America/Chicago). Run starts ~11:15 CT.
+- Cast: Jean & Cee mostly; Tobi & Ada for sibling-themed trends.
+- Topic: a trending comedy theme found with VidNinjas, turned into an ORIGINAL script (never copy another creator's skit).
+- Deliver video + thumbnail + title + description + tags; the owner uploads to YouTube themselves.
