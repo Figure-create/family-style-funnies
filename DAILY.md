@@ -1,4 +1,4 @@
-# Daily episode — instructions for the scheduled run
+# Episode (Monday, Wednesday, Friday) — instructions for the scheduled run
 
 You are making ONE new Family Style Funnies episode, start to finish, with nobody watching. Follow CLAUDE.md (house style and owner rules) exactly.
 Never upload anything to YouTube. Never ask for keys in chat. Do not open pull requests: commit straight to `main`.
@@ -36,7 +36,7 @@ Never upload anything to YouTube. Never ask for keys in chat. Do not open pull r
 ## 5. Render + package
 - `npx remotion render src/index.ts EpNN episodes/epNN-slug/epNN-slug.mp4 --concurrency=4`, then `bash tools/finish.sh episodes/epNN-slug/epNN-slug.mp4` → `final.mp4`.
 - Thumbnail like `src/thumbs/Ep02Thumb.tsx` (big bold text ≤4 words, two characters, bright burst background; draw ₦ with the Naira helper) → `episodes/epNN-slug/thumbnail.jpg`. Look at it.
-- `episodes/epNN-slug/youtube.md`: title (short, catchy, emoji, does not give away the ending), short description (no spoilers, subscribe line, 5 hashtags), tags.
+- `episodes/epNN-slug/youtube.md`: title (short, catchy, emoji, does not give away the ending), short description (no spoilers, subscribe line WITHOUT any schedule: never say "every day"/"daily" or name days, 5 hashtags), tags.
 
 ## 6. Save + report
 - Commit everything (not node_modules/venv/out, not the big render) and push to `main`; retry on network errors.

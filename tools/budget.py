@@ -2,23 +2,24 @@
 """ElevenLabs budget gate shared by both channels (same Creator plan, 121,000 characters a month).
 
 Usage:
-  python3 tools/budget.py fsf    [chars]  # Family Style Funnies daily episode (cap 2400)
-  python3 tools/budget.py pundit [chars]  # The Numbers Pundit Monday/Thursday video (cap 3000)
-  python3 tools/budget.py trend  [chars]  # The Numbers Pundit Wednesday trending video (cap 1500)
+  python3 tools/budget.py fsf    [chars]  # Family Style Funnies episode, Mon/Wed/Fri (cap 2400)
+  python3 tools/budget.py pundit [chars]  # The Numbers Pundit Monday/Thursday main video (cap 3000)
+  python3 tools/budget.py short  [chars]  # The Numbers Pundit short video, Tue/Wed/Fri/Sat/Sun (cap 1500; "trend" = same)
 
 Exit 0 = OK to voice; exit 1 = STOP (skip the episode and report; never upgrade or buy more).
-Priority when characters run short: Monday/Thursday football first, then the daily cartoon,
-and the Wednesday trending video is dropped first.
-  - fsf keeps back characters for every Monday/Thursday/Wednesday football video before the reset.
+Priority when characters run short: Monday/Thursday football first, then the cartoon,
+and the short football videos are dropped first.
+  - fsf keeps back characters for every football video (main and short) before the reset.
   - pundit keeps back nothing.
-  - trend keeps back every future cartoon and Monday/Thursday video before the reset.
+  - short keeps back every future cartoon (Mon/Wed/Fri) and Monday/Thursday video before the reset.
 """
 import datetime as dt
 import json
 import subprocess
 import sys
 
-CAPS = {"fsf": 2400, "pundit": 3000, "trend": 1500}
+CAPS = {"fsf": 2400, "pundit": 3000, "short": 1500, "trend": 1500}
+FSF_DAYS = (0, 2, 4)  # Mon, Wed, Fri
 
 who = sys.argv[1] if len(sys.argv) > 1 else "fsf"
 need = int(sys.argv[2]) if len(sys.argv) > 2 else CAPS[who]
@@ -39,9 +40,9 @@ day = today.date() + dt.timedelta(days=1)
 while day < reset.date():
     wd = day.weekday()  # Mon=0 ... Sun=6
     if who == "fsf":
-        reserve += CAPS["pundit"] if wd in (0, 3) else CAPS["trend"] if wd == 2 else 0
-    elif who == "trend":
-        reserve += CAPS["fsf"] + (CAPS["pundit"] if wd in (0, 3) else 0)
+        reserve += CAPS["pundit"] if wd in (0, 3) else CAPS["short"]
+    elif who in ("short", "trend"):
+        reserve += (CAPS["fsf"] if wd in FSF_DAYS else 0) + (CAPS["pundit"] if wd in (0, 3) else 0)
     day += dt.timedelta(days=1)
 
 print(f"ElevenLabs: {used:,} of {limit:,} used, {left:,} left, resets {reset:%d %b %Y}.")

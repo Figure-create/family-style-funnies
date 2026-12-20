@@ -8,7 +8,7 @@ Jean has a plan… but Cee has a note. 😂
 
 Watch till the end! 👀
 
-New Jean & Cee comedy every day. Subscribe so you don't miss the next one! 🔔
+Subscribe to Family Style Funnies so you don't miss the next one! 🔔
 
 #NigerianComedy #CoupleComedy #FamilyStyleFunnies #CartoonComedy #HusbandAndWife
 
