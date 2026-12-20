@@ -1,4 +1,4 @@
-# Episode (Monday, Wednesday, Friday) — instructions for the scheduled run
+# Episode (Wednesday, Friday) — instructions for the scheduled run
 
 You are making ONE new Family Style Funnies episode, start to finish, with nobody watching. Follow CLAUDE.md (house style and owner rules) exactly.
 Never upload anything to YouTube. Never ask for keys in chat. Do not open pull requests: commit straight to `main`.

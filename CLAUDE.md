@@ -11,7 +11,7 @@ Faceless 2D cartoon comedy channel. Every episode must look and sound the same.
 ## Budget (owner's rule: never pay more)
 - Stay on the current plans: Claude as is, ElevenLabs Creator (121,000 characters a month, shared by both channels), VidNinjas as is. Never upgrade, buy extra characters, or turn on paid extras.
 - Run `python3 tools/budget.py fsf` before making voices; on STOP, skip the episode and report.
-- Caps: Family Style Funnies episode (Mon/Wed/Fri) ≤ 2,400 characters; The Numbers Pundit (daily) Monday/Thursday video ≤ 3,000, other days ≤ 1,500. budget.py keeps characters back by priority (Mon/Thu football, then the cartoon; the short football videos are dropped first). At most 2 retakes and 1 new sound effect per episode.
+- Caps: Family Style Funnies episode (Wed/Fri) ≤ 2,400 characters; The Numbers Pundit: Monday long video ≤ 10,000, Thursday ≤ 3,000, Sunday/Wednesday shorts ≤ 1,500. budget.py keeps characters back by priority (Mon/Thu football, then the cartoon; the short football videos are dropped first). The owner's main focus is The Numbers Pundit. At most 2 retakes and 1 new sound effect per episode.
 
 ## Look
 - Flat 2D cartoon, NOT anime. Thick dark outlines (`K = #1E1A1A`, 3–6px), flat colours, no gradients, soft drop shadows only on UI cards.
@@ -58,7 +58,7 @@ Voices live in `voices/cast.json`. Name colours in captions: Jean `#9B85BD`, Cee
 4. ElevenLabs key: saved as a network secret on the environment (header `xi-api-key`); if missing, ask via the secure credential form, never in chat.
 
 ## Scheduled episodes
-- Three ~2.5 min episodes a week, Monday, Wednesday and Friday: scheduled run at 7:47 am US Central (America/Chicago) in the "Family Style" environment, ready ~8:15 CT. Steps in DAILY.md. Never mention the posting schedule in videos or descriptions.
+- Two ~2.5 min episodes a week, Wednesday and Friday: scheduled run at 7:47 am US Central (America/Chicago) in the "Family Style" environment, ready ~8:15 CT. Steps in DAILY.md. Never mention the posting schedule in videos or descriptions.
 - Cast: Jean & Cee mostly; Tobi & Ada for sibling-themed trends.
 - Topic: a trending comedy theme found with VidNinjas, turned into an ORIGINAL script (never copy another creator's skit).
 - Deliver video + thumbnail + title + description + tags; the owner uploads to YouTube themselves.
