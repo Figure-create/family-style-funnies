@@ -8,6 +8,11 @@ Faceless 2D cartoon comedy channel. Every episode must look and sound the same.
 - Ask before big or irreversible steps.
 - Explain in plain words; the owner is new to YouTube. Fixes come in plain English with timestamps (mm:ss).
 
+## Budget (owner's rule: never pay more)
+- Stay on the current plans: Claude as is, ElevenLabs Creator (121,000 characters a month, shared by both channels), VidNinjas as is. Never upgrade, buy extra characters, or turn on paid extras.
+- Run `python3 tools/budget.py fsf` before making voices; on STOP, skip the episode and report.
+- Caps: Family Style Funnies episode ≤ 2,400 characters; The Numbers Pundit video ≤ 3,000 characters (budget.py keeps 3,000 back for each Monday/Thursday video before the reset). At most 2 retakes and 1 new sound effect per episode.
+
 ## Look
 - Flat 2D cartoon, NOT anime. Thick dark outlines (`K = #1E1A1A`, 3–6px), flat colours, no gradients, soft drop shadows only on UI cards.
 - 1920×1080, 30 fps, MP4 (h264). Fonts: Fredoka 600/700 (titles, labels), Nunito 800 (captions). Fonts are local in `public/fonts`.

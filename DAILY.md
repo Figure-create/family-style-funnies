@@ -8,7 +8,7 @@ Never upload anything to YouTube. Never ask for keys in chat. Do not open pull r
 - Tools are installed by the environment's setup script in `/opt/fsf`. Link them:
   `ln -sfn /opt/fsf/node_modules node_modules && ln -sfn /opt/fsf/venv-whisperx .venv-whisperx`
   If `/opt/fsf` is missing, run `bash tools/setup.sh`.
-- Check ElevenLabs: `curl -s https://api.elevenlabs.io/v1/user/subscription` (key is injected by the proxy). If fewer than 4,000 characters remain, stop and report.
+- Check ElevenLabs: `python3 tools/budget.py fsf`. If it says STOP, make no voices, skip today's episode and report it in plain words. Never upgrade, buy characters or turn on paid extras (see Budget in CLAUDE.md).
 
 ## 1. Pick today's topic
 - Use the VidNinjas connector (search_trends / search_youtube) to find what comedy is trending right now: husband-and-wife, siblings, family, money, food, phones, Nigerian everyday life, funny situations.
@@ -19,11 +19,12 @@ Never upload anything to YouTube. Never ask for keys in chat. Do not open pull r
 - Clean, family-friendly Nigerian-English comedy. A clear running gag, a twist, a punchline at the end.
 
 ## 2. Script
-- `episodes/epNN-slug/script.json` (NN = next number), 24–32 lines, ~2.5 minutes spoken, 3–7 places. Same format as ep02: `{n, who, place, tag?, text}`. Lines never contain names as speaker labels or line numbers.
+- `episodes/epNN-slug/script.json` (NN = next number), 24–30 lines, ~2.5 minutes spoken, **at most 2,400 spoken characters including tags** (count them; trim lines if over), 3–7 places. Same format as ep02: `{n, who, place, tag?, text}`. Lines never contain names as speaker labels or line numbers.
 
 ## 3. Voices + timings
 - Voices from `voices/cast.json`, model eleven_v3, emotion tag in front of the text: POST `/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128` → `voice/NN-who.mp3`.
-- New sound effects only if needed (`/v1/sound-generation` → `sfx/`); reuse the library first.
+- Re-record a line only if it is clearly wrong; at most 2 retakes per episode.
+- Reuse the `sfx/` library. At most 1 new short sound effect per episode (`/v1/sound-generation` → `sfx/`), only if nothing in the library fits.
 - `HF_HUB_DISABLE_XET=1 PYANNOTE_METRICS_ENABLED=0 .venv-whisperx/bin/python tools/align.py episodes/epNN-slug`
 - Copy voices to `public/epNN/voice/`, new sfx to `public/sfx/`.
 
