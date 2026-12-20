@@ -5,6 +5,8 @@ import {SiblingsSheet} from './SiblingsSheet';
 import {Cupboard, CUPBOARD_FRAMES} from './episodes/cupboard/Cupboard';
 import {CupboardThumb} from './thumbs/CupboardThumb';
 import {Ep02Thumb} from './thumbs/Ep02Thumb';
+import {Ep04, EP04_FRAMES} from './episodes/ep04/Ep04';
+import {Ep04Thumb} from './thumbs/Ep04Thumb';
 import {Ep02, DURATION_FRAMES} from './episodes/ep02/Ep02';
 export const Root: React.FC = () => (
 	<>
@@ -15,5 +17,7 @@ export const Root: React.FC = () => (
 		<Composition id="SiblingsSheet" component={SiblingsSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="Cupboard" component={Cupboard} durationInFrames={CUPBOARD_FRAMES} fps={30} width={1920} height={1080} />
 		<Composition id="CupboardThumb" component={CupboardThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="Ep04" component={Ep04} durationInFrames={EP04_FRAMES} fps={30} width={1920} height={1080} />
+		<Composition id="Ep04Thumb" component={Ep04Thumb} durationInFrames={1} fps={30} width={1920} height={1080} />
 	</>
 );

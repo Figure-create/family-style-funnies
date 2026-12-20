@@ -1,0 +1,184 @@
+[
+ {
+  "n": 1,
+  "who": "Cee",
+  "place": "match",
+  "tag": "excited",
+  "text": "Come on, United! Come on! Today is our day!"
+ },
+ {
+  "n": 2,
+  "who": "Jean",
+  "place": "match",
+  "tag": "sweetly",
+  "text": "Cee, which day? Your team is bottom of the table."
+ },
+ {
+  "n": 3,
+  "who": "Cee",
+  "place": "match",
+  "tag": "confident",
+  "text": "Bottom is temporary. Watch and learn."
+ },
+ {
+  "n": 4,
+  "who": "Cee",
+  "place": "match",
+  "tag": "shouting",
+  "text": "Goal! Goal! I told you!"
+ },
+ {
+  "n": 5,
+  "who": "Jean",
+  "place": "match",
+  "tag": "flatly",
+  "text": "Cee, that is a replay. The match finished ten minutes ago. Three-two to Arsenal."
+ },
+ {
+  "n": 6,
+  "who": "Cee",
+  "place": "match",
+  "tag": "sad",
+  "text": "We lost again?"
+ },
+ {
+  "n": 7,
+  "who": "Jean",
+  "place": "match",
+  "tag": "laughs",
+  "text": "Don't worry, my love. Next season the matches will be easier. In the Championship."
+ },
+ {
+  "n": 8,
+  "who": "Cee",
+  "place": "match",
+  "tag": "offended",
+  "text": "Jean! Take that back! Manchester United cannot go to the Championship!"
+ },
+ {
+  "n": 9,
+  "who": "Jean",
+  "place": "match",
+  "tag": "sarcastic",
+  "text": "Eleven points from sixteen games, Cee. My phone battery is doing better than your team."
+ },
+ {
+  "n": 10,
+  "who": "Jean",
+  "place": "after",
+  "tag": "excited",
+  "text": "Cee, I have started packing for you."
+ },
+ {
+  "n": 11,
+  "who": "Cee",
+  "place": "after",
+  "tag": "confused",
+  "text": "Packing? For where?"
+ },
+ {
+  "n": 12,
+  "who": "Jean",
+  "place": "after",
+  "tag": "sweetly",
+  "text": "For the Championship. Cold Tuesday nights, rain, small stadiums. Wear a jacket, my dear."
+ },
+ {
+  "n": 13,
+  "who": "Cee",
+  "place": "after",
+  "tag": "annoyed",
+  "text": "Jean, I am not listening to this."
+ },
+ {
+  "n": 14,
+  "who": "Jean",
+  "place": "after",
+  "tag": "proudly",
+  "text": "No problem. I printed your new fixture list."
+ },
+ {
+  "n": 15,
+  "who": "Cee",
+  "place": "after",
+  "tag": "shocked",
+  "text": "Where did you even get this?"
+ },
+ {
+  "n": 16,
+  "who": "Jean",
+  "place": "after",
+  "tag": "proudly",
+  "text": "I made it myself. With love."
+ },
+ {
+  "n": 17,
+  "who": "Jean",
+  "place": "morning",
+  "tag": "singing",
+  "text": "Good morning, Championship man!"
+ },
+ {
+  "n": 18,
+  "who": "Cee",
+  "place": "morning",
+  "tag": "tired",
+  "text": "Jean, please. It is too early for this."
+ },
+ {
+  "n": 19,
+  "who": "Jean",
+  "place": "morning",
+  "tag": "sarcastic",
+  "text": "Early? Your team was early too. Early to the bottom of the table."
+ },
+ {
+  "n": 20,
+  "who": "Cee",
+  "place": "morning",
+  "tag": "determined",
+  "text": "Laugh now. United will win the next two games. You will see."
+ },
+ {
+  "n": 21,
+  "who": "Jean",
+  "place": "morning",
+  "tag": "sweetly",
+  "text": "Okay. And if they don't win?"
+ },
+ {
+  "n": 22,
+  "who": "Cee",
+  "place": "morning",
+  "tag": "confident",
+  "text": "Then I will wash the plates for one whole month."
+ },
+ {
+  "n": 23,
+  "who": "Jean",
+  "place": "morning",
+  "tag": "excited",
+  "text": "Deal! Shake my hand before you change your mind."
+ },
+ {
+  "n": 24,
+  "who": "Cee",
+  "place": "night",
+  "tag": "whispers",
+  "text": "Hey Google. Who plays in the Championship?"
+ },
+ {
+  "n": 25,
+  "who": "Jean",
+  "place": "night",
+  "tag": "shouting",
+  "text": "You, next season!"
+ },
+ {
+  "n": 26,
+  "who": "Cee",
+  "place": "night",
+  "tag": "exasperated",
+  "text": "This woman has ears everywhere."
+ }
+]
