@@ -330,3 +330,113 @@ export const Handbag: React.FC<{x: number; y: number; s?: number}> = ({x, y, s =
 		<rect x={24} y={28} width={12} height={8} rx={2} fill="#F4D35E" stroke={K} strokeWidth={2} />
 	</g>
 );
+
+// ─────────────────────────── KID HELPERS (siblings) ───────────────────────────
+const kidArms = (L: string, R: string, sx: number, sy: number): Record<string, [string, string]> => {
+	// sx = shoulder half-width offsets are already in L/R; sy = arm length unit
+	const u = sy;
+	return {
+		down: [L + `l-12 ${u}`, R + `l12 ${u}`],
+		point: [L + `l-12 ${u}`, R + `l${u * 0.5} -${u * 0.15} l${u * 0.28} -${u * 0.25}`],
+		cheer: [L + `l-${u * 0.4} -${u * 0.55} l-${u * 0.1} -${u * 0.3}`, R + `l${u * 0.4} -${u * 0.55} l${u * 0.1} -${u * 0.3}`],
+		shrug: [L + `l-${u * 0.3} ${u * 0.7} l-${u * 0.25} -${u * 0.25}`, R + `l${u * 0.3} ${u * 0.7} l${u * 0.25} -${u * 0.25}`],
+		crossed: [L + `l${sx * 1.4} ${u * 0.45}`, R + `l-${sx * 1.4} ${u * 0.45}`],
+		hip: [L + `l-12 ${u}`, R + `l${u * 0.3} ${u * 0.35} l-${u * 0.25} ${u * 0.3}`],
+		chest: [L + `l-12 ${u}`, R + `l${u * 0.15} ${u * 0.55} l-${u * 0.35} -${u * 0.35}`],
+		phone: [L + `l-12 ${u}`, R + `l${u * 0.25} ${u * 0.6} l-${u * 0.2} -${u * 0.4}`],
+		plead: [L + `l${u * 0.15} ${u * 0.7} l${u * 0.25} -${u * 0.3}`, R + `l-${u * 0.15} ${u * 0.7} l-${u * 0.25} -${u * 0.3}`],
+	};
+};
+const relEnd = (d: string): [number, number] => {
+	const m = d.match(/M(-?[\d.]+) (-?[\d.]+)/)!;
+	let x = +m[1], y = +m[2];
+	for (const s of d.matchAll(/l(-?[\d.]+) (-?[\d.]+)/g)) { x += +s[1]; y += +s[2]; }
+	return [x, y];
+};
+const RoundEyes: React.FC<{l: number; r: number; y: number; expr: Expr; look: number; size?: number; lashes?: boolean}> = ({l, r, y, expr, look, size = 10, lashes}) => {
+	if (expr === 'happy' || expr === 'sweet')
+		return <path d={`M${l - size} ${y + 2} Q${l} ${y - size} ${l + size} ${y + 2} M${r - size} ${y + 2} Q${r} ${y - size} ${r + size} ${y + 2}`} stroke={K} strokeWidth={4} fill="none" strokeLinecap="round" />;
+	const px = look * 3, pr = expr === 'shocked' ? 3 : 4.5;
+	return (
+		<>
+			<ellipse cx={l} cy={y} rx={size} ry={size * 1.15} fill="#fff" stroke={K} strokeWidth={OUT} />
+			<ellipse cx={r} cy={y} rx={size} ry={size * 1.15} fill="#fff" stroke={K} strokeWidth={OUT} />
+			<circle cx={l + 1 + px} cy={y + 2} r={pr} fill={K} />
+			<circle cx={r - 1 + px} cy={y + 2} r={pr} fill={K} />
+			{expr === 'tired' && <path d={`M${l - size - 2} ${y - 3} L${l + size + 2} ${y - 3} M${r - size - 2} ${y - 3} L${r + size + 2} ${y - 3}`} stroke={K} strokeWidth={3.5} strokeLinecap="round" />}
+			{lashes && <path d={`M${l - size} ${y - 6} l-6 -5 M${r + size} ${y - 6} l6 -5`} stroke={K} strokeWidth={3} strokeLinecap="round" />}
+		</>
+	);
+};
+
+// ─────────────────────────── TOBI (big brother, ~15) ───────────────────────────
+// Low-cut fade, orange basketball jersey with number 7, grey shorts, red sneakers.
+const TB = {skin: '#B97A4E', hair: '#1E1612', top: '#F08A24', top2: '#C96A10', shorts: '#6E7480', shoe: '#D8403A', mouth: '#5A1A14'};
+export const Tobi: React.FC<Props> = ({pose = 'down', expr = 'neutral', mouth = 0, look = 0, flip, height}) => {
+	const arms = kidArms('M70 130 ', 'M130 130 ', 30, 100);
+	const [la, ra] = arms[pose] || arms.down;
+	const [lx, ly] = relEnd(la), [rx, ry] = relEnd(ra);
+	return wrap(200, 400, height, flip,
+		<>
+			<ellipse cx={100} cy={392} rx={56} ry={8} fill="#000" opacity={0.15} />
+			<path d="M84 270 L84 368 M116 270 L116 368" stroke={K} strokeWidth={20} strokeLinecap="round" />
+			<path d="M84 270 L84 368 M116 270 L116 368" stroke={TB.skin} strokeWidth={14} strokeLinecap="round" />
+			<path d="M62 368 L96 368 L98 386 L60 386 Z M104 368 L138 368 L140 386 L102 386 Z" fill={TB.shoe} stroke={K} strokeWidth={OUT} strokeLinejoin="round" />
+			<path d="M64 238 L136 238 L142 300 L106 300 L100 276 L94 300 L58 300 Z" fill={TB.shorts} stroke={K} strokeWidth={OUT} strokeLinejoin="round" />
+			<rect x={92} y={104} width={16} height={22} fill={TB.skin} stroke={K} strokeWidth={OUT} />
+			<path d="M66 126 Q100 116 134 126 L138 250 L62 250 Z" fill={TB.top} stroke={K} strokeWidth={OUT} strokeLinejoin="round" />
+			<path d="M84 122 Q100 140 116 122" stroke={TB.top2} strokeWidth={5} fill="none" />
+			<text x={100} y={200} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={46} fill="#fff" stroke={K} strokeWidth={2}>7</text>
+			<Arm d={la} color={TB.skin} w={14} />
+			<Arm d={ra} color={TB.skin} w={14} />
+			{pose === 'phone' && <rect x={rx - 12} y={ry - 30} width={24} height={38} rx={5} fill="#2C3247" stroke={K} strokeWidth={OUT} />}
+			<Hand x={lx} y={ly} skin={TB.skin} />
+			<Hand x={rx} y={ry} skin={TB.skin} />
+			<circle cx={64} cy={80} r={8} fill={TB.skin} stroke={K} strokeWidth={OUT} />
+			<circle cx={136} cy={80} r={8} fill={TB.skin} stroke={K} strokeWidth={OUT} />
+			<ellipse cx={100} cy={76} rx={36} ry={38} fill={TB.skin} stroke={K} strokeWidth={OUT} />
+			<path d="M64 68 Q62 34 100 32 Q138 34 136 68 Q130 50 100 48 Q70 50 64 68 Z" fill={TB.hair} stroke={K} strokeWidth={OUT} strokeLinejoin="round" />
+			<RoundEyes l={86} r={114} y={80} expr={expr} look={look} size={10} />
+			<Brows lx={86} rx={114} y={64} expr={expr} color={TB.hair} w={9} />
+			<path d="M100 88 Q105 95 98 97" stroke={K} strokeWidth={2.5} fill="none" strokeLinecap="round" />
+			<Mouth cx={100} cy={104} w={9} open={mouth} expr={expr} dark={TB.mouth} />
+		</>,
+	);
+};
+
+// ─────────────────────────── ADA (little sister, ~10) ───────────────────────────
+// Two afro puffs with pink bobbles, big eyes with lashes, pink dress with white collar, yellow sandals.
+const AD = {skin: '#A86A40', hair: '#1E1612', dress: '#F27BA6', dress2: '#D45A88', shoe: '#F4D35E', mouth: '#5A1A14'};
+export const Ada: React.FC<Props> = ({pose = 'down', expr = 'neutral', mouth = 0, look = 0, flip, height}) => {
+	const arms = kidArms('M74 140 ', 'M126 140 ', 26, 84);
+	const [la, ra] = arms[pose] || arms.down;
+	const [lx, ly] = relEnd(la), [rx, ry] = relEnd(ra);
+	return wrap(200, 400, height, flip,
+		<>
+			<ellipse cx={100} cy={392} rx={50} ry={8} fill="#000" opacity={0.15} />
+			<path d="M88 280 L88 370 M112 280 L112 370" stroke={K} strokeWidth={18} strokeLinecap="round" />
+			<path d="M88 280 L88 370 M112 280 L112 370" stroke={AD.skin} strokeWidth={12} strokeLinecap="round" />
+			<path d="M70 372 L100 372 L100 386 L68 386 Z M100 372 L130 372 L132 386 L100 386 Z" fill={AD.shoe} stroke={K} strokeWidth={OUT} strokeLinejoin="round" />
+			<rect x={92} y={118} width={16} height={22} fill={AD.skin} stroke={K} strokeWidth={OUT} />
+			<path d="M72 138 Q100 128 128 138 L150 296 Q100 306 50 296 Z" fill={AD.dress} stroke={K} strokeWidth={OUT} strokeLinejoin="round" />
+			<path d="M80 134 Q90 152 100 138 Q110 152 120 134" fill="#fff" stroke={K} strokeWidth={2.5} strokeLinejoin="round" />
+			<path d="M58 270 Q100 280 142 270" stroke={AD.dress2} strokeWidth={5} fill="none" />
+			<Arm d={la} color={AD.skin} w={12} />
+			<Arm d={ra} color={AD.skin} w={12} />
+			{pose === 'phone' && <rect x={rx - 11} y={ry - 28} width={22} height={34} rx={5} fill="#2C3247" stroke={K} strokeWidth={OUT} />}
+			<Hand x={lx} y={ly} skin={AD.skin} r={9} />
+			<Hand x={rx} y={ry} skin={AD.skin} r={9} />
+			<circle cx={56} cy={48} r={24} fill={AD.hair} stroke={K} strokeWidth={OUT} />
+			<circle cx={144} cy={48} r={24} fill={AD.hair} stroke={K} strokeWidth={OUT} />
+			<circle cx={72} cy={62} r={7} fill={AD.dress} stroke={K} strokeWidth={2.5} />
+			<circle cx={128} cy={62} r={7} fill={AD.dress} stroke={K} strokeWidth={2.5} />
+			<ellipse cx={100} cy={90} rx={34} ry={34} fill={AD.skin} stroke={K} strokeWidth={OUT} />
+			<path d="M68 82 Q68 54 100 54 Q132 54 132 82 Q122 66 100 66 Q78 66 68 82 Z" fill={AD.hair} stroke={K} strokeWidth={OUT} strokeLinejoin="round" />
+			<RoundEyes l={87} r={113} y={92} expr={expr} look={look} size={10} lashes />
+			<Brows lx={87} rx={113} y={76} expr={expr} color={AD.hair} w={8} />
+			<circle cx={76} cy={106} r={5} fill="#E8708F" opacity={0.6} />
+			<circle cx={124} cy={106} r={5} fill="#E8708F" opacity={0.6} />
+			<Mouth cx={100} cy={112} w={7} open={mouth} expr={expr} dark={AD.mouth} />
+		</>,
+	);
+};

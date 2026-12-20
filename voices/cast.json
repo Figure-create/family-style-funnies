@@ -18,5 +18,17 @@
     "voice_id": "fBizZjYTVceAcGl7nSqR",
     "library_voice": "Opsy - Harsh, Direct and Matter-of-fact",
     "model": "eleven_v3"
+  },
+  "Tobi": {
+    "voice_id": "FwuHn0Eo7p0DRprtUd4I",
+    "library_voice": "Chinedu - Warm Nigerian Ad",
+    "model": "eleven_v3",
+    "role": "big brother (~15)"
+  },
+  "Ada": {
+    "voice_id": "iaWnHkEuR3TZB2Ylu2WG",
+    "library_voice": "Ashley Ajayi - Gentle Young Female",
+    "model": "eleven_v3",
+    "role": "little sister (~10)"
   }
 }

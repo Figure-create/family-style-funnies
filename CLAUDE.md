@@ -19,6 +19,8 @@ Faceless 2D cartoon comedy channel. Every episode must look and sound the same.
 | Cee | husband | messy spiky dark-brown hair, big round eyes, green hoodie `#4C9A3C` with white strings, jeans `#3F6FB0`, white sneakers, skin `#E2A46C` | Obinna `ideEOMYLgcyF9rr94ycz` |
 | Trader | market woman | orange gele, green wrapper with yellow stripes, apron | Mama Adunni `QZLbid8N3SmCTwflu4O4` |
 | Gateman | Mr Bayo | navy cap, khaki shirt, moustache | Opsy `fBizZjYTVceAcGl7nSqR` |
+| Tobi | big brother (~15) | low-cut fade, orange jersey #7 `#F08A24`, grey shorts, red sneakers, skin `#B97A4E` | Chinedu – Warm Nigerian Ad `FwuHn0Eo7p0DRprtUd4I` |
+| Ada | little sister (~10) | two afro puffs with pink bobbles, lashes, pink dress `#F27BA6` with white collar, yellow sandals, skin `#A86A40` | Ashley Ajayi – Gentle Young Female `iaWnHkEuR3TZB2Ylu2WG` |
 
 Voices live in `voices/cast.json`. Name colours in captions: Jean `#9B85BD`, Cee `#3F8A33`, Trader `#E8762D`, Gateman `#2C3E6B`.
 
