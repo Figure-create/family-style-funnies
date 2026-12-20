@@ -170,6 +170,8 @@ export const Cee: React.FC<Props> = ({pose = 'down', expr = 'neutral', mouth = 0
 		angry: [L + 'L36 80 L30 36', R + 'L184 80 L190 36'],
 		point: [L + 'L58 262', R + 'L190 120 L214 96'],
 		hug: [L + 'L30 200 L-30 190', R + 'L190 200 L250 190'],
+		tea: [L + 'L58 262', R + 'L176 214 L150 186'],
+		note: [L + 'L84 216 L100 186', R + 'L136 216 L120 186'],
 	};
 	const [la, ra] = arms[pose] || arms.down;
 	const [lx, ly] = end(la), [rx, ry] = end(ra);
@@ -204,6 +206,14 @@ export const Cee: React.FC<Props> = ({pose = 'down', expr = 'neutral', mouth = 0
 			<Arm d={la} color={C.hood} w={18} />
 			<Arm d={ra} color={C.hood} w={18} />
 			{pose === 'phone' && <rect x={136} y={158} width={28} height={44} rx={5} fill="#2C3247" stroke={K} strokeWidth={OUT} />}
+			{pose === 'tea' && (
+				<g>
+					<path d="M140 150 Q134 136 140 124 M154 150 Q148 136 154 124" stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" />
+					<path d="M132 158 L170 158 L166 196 L136 196 Z" fill="#F7EEDC" stroke={K} strokeWidth={OUT} strokeLinejoin="round" />
+					<path d="M170 166 Q182 174 168 186" stroke={K} strokeWidth={4} fill="none" />
+				</g>
+			)}
+			{pose === 'note' && <rect x={86} y={150} width={48} height={40} fill="#FFFDF4" stroke={K} strokeWidth={2.5} transform="rotate(-4 110 170)" />}
 			<Hand x={lx} y={ly} skin={C.skin} />
 			{pose !== 'facepalm' && <Hand x={rx} y={ry} skin={C.skin} />}
 			<circle cx={72} cy={88} r={9} fill={C.skin} stroke={K} strokeWidth={OUT} />

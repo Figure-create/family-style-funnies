@@ -261,3 +261,69 @@ export const Road: React.FC<{carX?: number}> = ({carX}) => (
 		)}
 	</Svg>
 );
+
+// ── KITCHEN: six upper cupboards whose doors swing open (doors[i]: 0 shut → 1 open), fridge, table ──
+// Cupboard i spans x = 520 + i*150 … +140, y = 170 … 400. Fridge at x 1580–1840.
+export const Kitchen: React.FC<{doors?: number[]; fridge?: number}> = ({doors = [0, 0, 0, 0, 0, 0], fridge = 0}) => {
+	const items = ['#F4D35E', '#9EC9F0', '#E3708F', '#6FCF7A', '#F08A24', '#B9A3D8'];
+	return (
+		<Svg>
+			<rect width={1920} height={1080} fill="#DCEBE1" />
+			<rect x={480} y={420} width={1060} height={220} fill="#F2F5F0" />
+			{Array.from({length: 18}).map((_, i) => <path key={i} d={`M${480 + i * 60} 420 L${480 + i * 60} 640`} stroke="#D3DCD6" strokeWidth={3} />)}
+			<path d="M480 530 L1540 530" stroke="#D3DCD6" strokeWidth={3} />
+			<rect y={900} width={1920} height={180} fill="#B98A5E" />
+			<rect y={884} width={1920} height={18} fill="#A07548" stroke={K} strokeWidth={S} />
+			{/* window + wedding photo */}
+			<rect x={110} y={170} width={260} height={220} fill="#9ED3F0" stroke={K} strokeWidth={S} />
+			<path d="M240 170 L240 390 M110 280 L370 280" stroke="#fff" strokeWidth={10} />
+			<rect x={110} y={170} width={260} height={220} fill="none" stroke={K} strokeWidth={S} />
+			<rect x={150} y={450} width={170} height={140} fill="#fff" stroke="#C99A55" strokeWidth={12} />
+			<circle cx={205} cy={505} r={22} fill="#E2A46C" stroke={K} strokeWidth={3} />
+			<path d="M184 500 L178 484 L192 488 L190 474 L204 482 L210 470 L218 482 L228 478 L226 492 L232 498 Q220 486 206 488 Z" fill="#4A2E1E" stroke={K} strokeWidth={2} />
+			<circle cx={262} cy={507} r={20} fill="#F0C9A4" stroke={K} strokeWidth={3} />
+			<path d="M242 505 Q240 482 262 482 Q284 482 282 505 L280 498 L244 498 Z" fill="#2A1E1A" />
+			<text x={235} y={575} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={22} fill="#7A5A2E">♥ 9 years</text>
+			{/* upper cupboards */}
+			{doors.map((o, i) => {
+				const x = 520 + i * 150;
+				const w = 140 * (1 - 0.82 * Math.min(1, Math.max(0, o)));
+				return (
+					<g key={i}>
+						<rect x={x} y={170} width={140} height={230} rx={6} fill="#5E4434" stroke={K} strokeWidth={S} />
+						<rect x={x + 8} y={285} width={124} height={8} fill="#3F2D22" />
+						<rect x={x + 18 + ((i * 13) % 40)} y={235} width={30} height={48} rx={4} fill={items[i]} stroke={K} strokeWidth={3} />
+						<rect x={x + 66 + ((i * 7) % 30)} y={248} width={36} height={35} rx={4} fill="#F7EEDC" stroke={K} strokeWidth={3} />
+						<rect x={x + 20} y={345} width={44} height={46} rx={4} fill={items[(i + 3) % 6]} stroke={K} strokeWidth={3} />
+						<rect x={x + 76} y={352} width={40} height={39} rx={20} fill="#F7EEDC" stroke={K} strokeWidth={3} />
+						<path d={`M${x} 170 L${x + w} ${170 - (1 - w / 140) * 14} L${x + w} ${400 + (1 - w / 140) * 14} L${x} 400 Z`} fill="#E07A52" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+						<rect x={x + w - 22 * (w / 140) - 6} y={262} width={10} height={36} rx={5} fill="#F4D35E" stroke={K} strokeWidth={2} opacity={w > 30 ? 1 : 0} />
+					</g>
+				);
+			})}
+			{/* counter + lower cabinets */}
+			<rect x={470} y={630} width={1080} height={34} rx={6} fill="#6C7A89" stroke={K} strokeWidth={S} />
+			<rect x={490} y={664} width={1040} height={222} fill="#E9E2D4" stroke={K} strokeWidth={S} />
+			{[0, 1, 2, 3].map((i) => <rect key={i} x={506 + i * 256} y={684} width={240} height={184} rx={6} fill="#F2ECDF" stroke={K} strokeWidth={4} />)}
+			{[0, 1, 2, 3].map((i) => <rect key={i} x={606 + i * 256} y={700} width={40} height={10} rx={5} fill="#9AA3B2" stroke={K} strokeWidth={2} />)}
+			<rect x={1440} y={560} width={70} height={70} rx={10} fill="#E3708F" stroke={K} strokeWidth={4} />
+			<path d="M1510 575 Q1532 590 1510 612" stroke={K} strokeWidth={5} fill="none" />
+			<path d="M1455 560 L1495 560 L1488 540 L1462 540 Z" fill="#2C3247" stroke={K} strokeWidth={3} />
+			{/* fridge */}
+			<rect x={1580} y={330} width={260} height={556} rx={20} fill={fridge > 0.05 ? '#FFF6C8' : '#E8EEF4'} stroke={K} strokeWidth={S} />
+			{fridge > 0.05 && (
+				<g>
+					<path d="M1600 470 L1820 470 M1600 610 L1820 610 M1600 750 L1820 750" stroke="#C9CED6" strokeWidth={6} />
+					<rect x={1620} y={400} width={50} height={70} rx={6} fill="#F08A24" stroke={K} strokeWidth={3} />
+					<rect x={1700} y={420} width={80} height={50} rx={6} fill="#6FCF7A" stroke={K} strokeWidth={3} />
+					<rect x={1630} y={545} width={140} height={65} rx={30} fill="#E2574C" stroke={K} strokeWidth={3} />
+					<rect x={1640} y={680} width={40} height={70} rx={6} fill="#9EC9F0" stroke={K} strokeWidth={3} />
+					<path d="M1600 340 L1820 340" stroke="#fff" strokeWidth={10} opacity={0.8} />
+				</g>
+			)}
+			<path d={`M1580 330 L${1580 + 260 * (1 - fridge)} ${330 - fridge * 30} L${1580 + 260 * (1 - fridge)} ${886 + fridge * 30} L1580 886 Z`} fill="#F2F6FA" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+			<rect x={1580 + 260 * (1 - fridge) - 40} y={460} width={14} height={120} rx={7} fill="#9AA3B2" stroke={K} strokeWidth={3} opacity={fridge < 0.7 ? 1 : 0} />
+			<path d={`M1580 560 L${1580 + 260 * (1 - fridge)} 560`} stroke={K} strokeWidth={4} opacity={fridge < 0.7 ? 1 : 0} />
+		</Svg>
+	);
+};

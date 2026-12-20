@@ -2,6 +2,8 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {CastSheet} from './CastSheet';
 import {SiblingsSheet} from './SiblingsSheet';
+import {Cupboard, CUPBOARD_FRAMES} from './episodes/cupboard/Cupboard';
+import {CupboardThumb} from './thumbs/CupboardThumb';
 import {Ep02Thumb} from './thumbs/Ep02Thumb';
 import {Ep02, DURATION_FRAMES} from './episodes/ep02/Ep02';
 export const Root: React.FC = () => (
@@ -11,5 +13,7 @@ export const Root: React.FC = () => (
 		<Composition id="Ep02ThumbA" component={Ep02Thumb as any} defaultProps={{variant: 'A'}} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="Ep02ThumbB" component={Ep02Thumb as any} defaultProps={{variant: 'B'}} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="SiblingsSheet" component={SiblingsSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="Cupboard" component={Cupboard} durationInFrames={CUPBOARD_FRAMES} fps={30} width={1920} height={1080} />
+		<Composition id="CupboardThumb" component={CupboardThumb} durationInFrames={1} fps={30} width={1920} height={1080} />
 	</>
 );
