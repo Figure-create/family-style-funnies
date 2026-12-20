@@ -1,0 +1,42 @@
+# Daily episode — instructions for the scheduled run
+
+You are making ONE new Family Style Funnies episode, start to finish, with nobody watching. Follow CLAUDE.md (house style and owner rules) exactly.
+Never upload anything to YouTube. Never ask for keys in chat. Do not open pull requests: commit straight to `main`.
+
+## 0. Set up (5 min)
+- Repo `Figure-create/family-style-funnies` should be at `/home/user/family-style-funnies`. If not: `add_repo` (access push) then clone it there.
+- Tools are installed by the environment's setup script in `/opt/fsf`. Link them:
+  `ln -sfn /opt/fsf/node_modules node_modules && ln -sfn /opt/fsf/venv-whisperx .venv-whisperx`
+  If `/opt/fsf` is missing, run `bash tools/setup.sh`.
+- Check ElevenLabs: `curl -s https://api.elevenlabs.io/v1/user/subscription` (key is injected by the proxy). If fewer than 4,000 characters remain, stop and report.
+
+## 1. Pick today's topic
+- Use the VidNinjas connector (search_trends / search_youtube) to find what comedy is trending right now: husband-and-wife, siblings, family, money, food, phones, Nigerian everyday life, funny situations.
+- Read `episodes/*/youtube.md` and do not repeat a past topic.
+- Write an ORIGINAL story inspired by the trend's theme. Never copy another creator's skit, jokes, characters or title.
+- Cast: Jean & Cee for couple stories; Tobi (big brother) & Ada (little sister) for sibling stories — the parents can appear too. Extra side characters: reuse Trader/Gateman or draw a new one in the same style (add to `src/characters/characters.tsx`).
+- Clean, family-friendly Nigerian-English comedy. A clear running gag, a twist, a punchline at the end.
+
+## 2. Script
+- `episodes/epNN-slug/script.json` (NN = next number), 24–32 lines, ~2.5 minutes spoken, 3–7 places. Same format as ep02: `{n, who, place, tag?, text}`. Lines never contain names as speaker labels or line numbers.
+
+## 3. Voices + timings
+- Voices from `voices/cast.json`, model eleven_v3, emotion tag in front of the text: POST `/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128` → `voice/NN-who.mp3`.
+- New sound effects only if needed (`/v1/sound-generation` → `sfx/`); reuse the library first.
+- `HF_HUB_DISABLE_XET=1 PYANNOTE_METRICS_ENABLED=0 .venv-whisperx/bin/python tools/align.py episodes/epNN-slug`
+- Copy voices to `public/epNN/voice/`, new sfx to `public/sfx/`.
+
+## 4. Build
+- Copy `src/episodes/ep02/Ep02.tsx` as the model to `src/episodes/epNN/EpNN.tsx`: staging per place, a beat for every sentence (pose/expression/camera/overlay timed to a word), a running visual gag, sound effects, title card with the episode title, end card. New places: add a background to `src/backgrounds/backgrounds.tsx` in the same flat style.
+- Register in `src/Root.tsx`. `npx tsc --noEmit -p .` must pass.
+- Render 8–10 stills across the episode and LOOK at them: characters on screen, nothing covering faces, captions readable, overlays at the right time. Fix problems before rendering.
+
+## 5. Render + package
+- `npx remotion render src/index.ts EpNN episodes/epNN-slug/epNN-slug.mp4 --concurrency=4`, then `bash tools/finish.sh episodes/epNN-slug/epNN-slug.mp4` → `final.mp4`.
+- Thumbnail like `src/thumbs/Ep02Thumb.tsx` (big bold text ≤4 words, two characters, bright burst background; draw ₦ with the Naira helper) → `episodes/epNN-slug/thumbnail.jpg`. Look at it.
+- `episodes/epNN-slug/youtube.md`: title (short, catchy, emoji, does not give away the ending), short description (no spoilers, subscribe line, 5 hashtags), tags.
+
+## 6. Save + report
+- Commit everything (not node_modules/venv/out, not the big render) and push to `main`; retry on network errors.
+- Send `final.mp4`, `thumbnail.jpg` and `youtube.md` with SendUserFile.
+- Final message in plain words: the title, a one-line idea of the story, the GitHub link to the episode folder, and "ready for you to upload". If anything failed, say exactly what and stop.

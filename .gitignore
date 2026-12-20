@@ -5,3 +5,4 @@ node_modules/
 out/
 test/
 family-style-funnies-backup.zip
+!episodes/*/final.mp4
