@@ -12,6 +12,7 @@ Never upload anything to YouTube. Never ask for keys in chat. Do not open pull r
 
 ## 1. Pick today's topic
 - Use the VidNinjas connector (search_trends / search_youtube) (and the channel's VidNinjas competitors) to find what comedy is trending right now. ANY funny theme is fine — it does not have to be Nigerian or husband-and-wife: everyday mishaps, pranks, funny mimes, school, work, neighbours, pets, phones, food, money, siblings, couples. Tell it with our cast.
+- **VidNinjas ends after 18 January 2027 (Chicago date)** (the owner cancelled it). From 19 January 2027 on, do not call any VidNinjas tool: always use the evergreen list below, picking a theme no earlier `episodes/*` used.
 - If the VidNinjas tools are not available in this session, choose a proven evergreen family-comedy theme instead (e.g. light bill, generator/NEPA, jollof portions, school fees, borrowed charger, relatives visiting, data subscription, Mummy's soup, Christmas/Sallah visits) and say in the report that trends were not checked.
 - Read `episodes/*/youtube.md` and do not repeat a past topic.
 - Write an ORIGINAL story inspired by the trend's theme. Never copy another creator's skit, jokes, characters or title.

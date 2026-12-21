@@ -9,7 +9,7 @@ Faceless 2D cartoon comedy channel. Every episode must look and sound the same.
 - Explain in plain words; the owner is new to YouTube. Fixes come in plain English with timestamps (mm:ss).
 
 ## Budget (owner's rule: never pay more)
-- Stay on the current plans: Claude as is, ElevenLabs Creator (121,000 characters a month, shared by both channels), VidNinjas as is. Never upgrade, buy extra characters, or turn on paid extras.
+- Stay on the current plans: Claude as is, ElevenLabs Creator (121,000 characters a month, shared by both channels), VidNinjas until 18 Jan 2027 (cancelled; not renewed). Never upgrade, buy extra characters, or turn on paid extras.
 - Run `python3 tools/budget.py fsf` before making voices; on STOP, skip the episode and report.
 - Caps: Family Style Funnies episode (Wed/Fri) ≤ 2,400 characters; The Numbers Pundit (Plan A): Monday long video ≤ 10,000, Thursday ≤ 5,000, Sunday/Wednesday 3 vertical Shorts ≤ 2,000 a run. Unused characters expire at the monthly reset (the 19th), so budget.py also reports spare characters. budget.py keeps characters back by priority (Mon/Thu football, then the cartoon; the short football videos are dropped first). The owner's main focus is The Numbers Pundit. At most 2 retakes and 1 new sound effect per episode.
 
@@ -60,5 +60,5 @@ Voices live in `voices/cast.json`. Name colours in captions: Jean `#9B85BD`, Cee
 ## Scheduled episodes
 - Two ~2.5 min episodes a week, Wednesday and Friday: scheduled run at 8:30 pm US Central (America/Chicago). Steps in DAILY.md. Never mention the posting schedule in videos or descriptions.
 - Cast: Jean & Cee mostly; Tobi & Ada for sibling-themed trends.
-- Topic: a trending comedy theme found with VidNinjas, turned into an ORIGINAL script (never copy another creator's skit).
+- Topic: a trending comedy theme (VidNinjas until 18 Jan 2027, then an evergreen theme), turned into an ORIGINAL script (never copy another creator's skit).
 - Deliver video + thumbnail + title + description + tags; the owner uploads to YouTube themselves.
