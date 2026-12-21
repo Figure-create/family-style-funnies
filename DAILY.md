@@ -21,6 +21,14 @@ Never upload anything to YouTube. Never ask for keys in chat. Do not open pull r
 ## 2. Script
 - `episodes/epNN-slug/script.json` (NN = next number), 24–30 lines, ~2.5 minutes spoken, **at most 2,400 spoken characters including tags** (count them; trim lines if over), 3–7 places. Same format as ep02: `{n, who, place, tag?, text}`. Lines never contain names as speaker labels or line numbers.
 
+- **Hook and retention (lessons from our first Short: 45% of viewers swiped away in the first 2 seconds):**
+  - **Cold open:** the video opens on the funniest or most dramatic moment of the story (a shout, a shock line, a big reaction) in the first 2–3 seconds, BEFORE the title card. Then the title card (keep it to about 1.5 s), then the story.
+  - Line 1 starts mid-conflict: no greetings, no "one day…", no slow set-up.
+  - Something changes on screen every 2–3 seconds (pose, close-up, overlay, sound effect).
+  - Keep it tight: about 1:45–2:30. Cut any line that doesn't build to the joke.
+  - Save the biggest laugh for the end, ideally a callback to the cold open.
+  - The last line before the end card asks an easy one-word comment question ("Team Jean or Team Cee?").
+
 ## 3. Voices + timings
 - Voices from `voices/cast.json`, model eleven_v3, emotion tag in front of the text: POST `/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128` → `voice/NN-who.mp3`.
 - Re-record a line only if it is clearly wrong; at most 2 retakes per episode.
@@ -36,7 +44,7 @@ Never upload anything to YouTube. Never ask for keys in chat. Do not open pull r
 ## 5. Render + package
 - `npx remotion render src/index.ts EpNN episodes/epNN-slug/epNN-slug.mp4 --concurrency=4`, then `bash tools/finish.sh episodes/epNN-slug/epNN-slug.mp4` → `final.mp4`.
 - Thumbnail like `src/thumbs/Ep02Thumb.tsx` (big bold text ≤4 words, two characters, bright burst background; draw ₦ with the Naira helper) → `episodes/epNN-slug/thumbnail.jpg`. Look at it.
-- `episodes/epNN-slug/youtube.md`: title (short, catchy, emoji, does not give away the ending), short description (no spoilers, subscribe line WITHOUT any schedule: never say "every day"/"daily" or name days, 5 hashtags), tags.
+- `episodes/epNN-slug/youtube.md`: title (short, catchy, emoji, does not give away the ending), short description (no spoilers, subscribe line WITHOUT any schedule: never say "every day"/"daily" or name days, 5 hashtags), tags. Add a **pinned comment** line for the owner (the same easy question, e.g. "Team Jean or Team Cee? 👇") and an end-screen tip (link the previous episode + Subscribe).
 
 ## 6. Save + report
 - Commit everything (not node_modules/venv/out, not the big render) and push to `main`; retry on network errors.

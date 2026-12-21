@@ -30,7 +30,7 @@ Faceless 2D cartoon comedy channel. Every episode must look and sound the same.
 Voices live in `voices/cast.json`. Name colours in captions: Jean `#9B85BD`, Cee `#3F8A33`, Trader `#E8762D`, Gateman `#2C3E6B`.
 
 ## Episode format
-- 3 s title card ("Family Style Funnies" + episode title) → scenes → 5 s end card with subscribe line + jingle.
+- 2–3 s cold open (funniest moment) → ~1.5 s title card ("Family Style Funnies" + episode title) → scenes → 5 s end card with subscribe line + jingle.
 - Yellow place label top-left at each new place. Word-by-word captions at the bottom (spoken word dark, rest grey).
 - Camera: wide at each new place, gentle push-in on the speaker, close-ups on punchlines.
 - New visual per sentence: pose/expression change, overlay (price tag, bubble, phone card), or camera move, timed to the word.
@@ -58,7 +58,7 @@ Voices live in `voices/cast.json`. Name colours in captions: Jean `#9B85BD`, Cee
 4. ElevenLabs key: saved as a network secret on the environment (header `xi-api-key`); if missing, ask via the secure credential form, never in chat.
 
 ## Scheduled episodes
-- Two ~2.5 min episodes a week, Wednesday and Friday: scheduled run at 7:47 am US Central (America/Chicago) in the "Family Style" environment, ready ~8:15 CT. Steps in DAILY.md. Never mention the posting schedule in videos or descriptions.
+- Two ~2.5 min episodes a week, Wednesday and Friday: scheduled run at 8:30 pm US Central (America/Chicago). Steps in DAILY.md. Never mention the posting schedule in videos or descriptions.
 - Cast: Jean & Cee mostly; Tobi & Ada for sibling-themed trends.
 - Topic: a trending comedy theme found with VidNinjas, turned into an ORIGINAL script (never copy another creator's skit).
 - Deliver video + thumbnail + title + description + tags; the owner uploads to YouTube themselves.
