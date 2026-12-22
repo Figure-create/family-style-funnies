@@ -10,6 +10,18 @@ Never upload anything to YouTube. Never ask for keys in chat. Do not open pull r
   If `/opt/fsf` is missing, run `bash tools/setup.sh`.
 - Check ElevenLabs: `python3 tools/budget.py fsf`. If it says STOP, make no voices, skip today's episode and report it in plain words. Never upgrade, buy characters or turn on paid extras (see Budget in CLAUDE.md).
 
+## YouTube policy safety (read before writing; owner's goal is to pass the monetisation review)
+YouTube's "inauthentic content" rule (July 2026: generic or repetitive; unsatisfying or off-putting; AI personas on sensitive topics) plus reused content, misleading metadata, copyright and the "made for kids" setting. Every run must:
+1. **No template feel.** Read the last 5 `episodes/*/script.json` and youtube.md first. New situation, new kind of joke, new ending each time; never the same argument with a different object. Do not reuse catchphrases, opening lines, punchline shapes or title formulas. Rotate story shapes (misunderstanding, plan gone wrong, competition, secret revealed, role swap, guest visit). Use new places, overlays and props when the story allows; vary thumbnail layouts.
+2. **A real story with a payoff:** set-up, escalation, twist, and a punchline that pays off the cold open. No padding.
+3. **Title and thumbnail must be delivered** in the episode. No false promises or shock bait.
+4. **Not "made for kids".** The humour is for teens and adults (family life, marriage, money, work). Don't target young children (no nursery themes, no "learn colours/ABC", no toy-unboxing style). youtube.md reminds the owner: Audience = "No, it's not made for kids".
+5. **Sensitive topics:** money, loans, health or religion only as light situational comedy, never as advice. No mocking real people, tribes, religions or groups.
+6. **Metadata honest and relevant.** 3–5 hashtags about the episode, tags only about the episode, truthful description.
+7. **Copyright.** Only our characters, our sound effects in `sfx/` and our voices. No commercial music, TV/film clips or copied memes and skits.
+8. **Human touch.** In youtube.md add an "Owner's touch" line: a suggested pinned comment in the owner's voice (a reaction + a question) and one personal line the owner can add to the description.
+9. Altered-content (AI) question: No (cartoon, stock voices, nothing realistic). Never clone or imitate a real person's voice.
+
 ## 1. Pick today's topic
 - Use the VidNinjas connector (search_trends / search_youtube) (and the channel's VidNinjas competitors) to find what comedy is trending right now. ANY funny theme is fine — it does not have to be Nigerian or husband-and-wife: everyday mishaps, pranks, funny mimes, school, work, neighbours, pets, phones, food, money, siblings, couples. Tell it with our cast.
 - **VidNinjas ends after 18 January 2027 (Chicago date)** (the owner cancelled it). From 19 January 2027 on, do not call any VidNinjas tool: always use the evergreen list below, picking a theme no earlier `episodes/*` used.
