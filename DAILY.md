@@ -54,3 +54,9 @@ Never upload anything to YouTube. Never ask for keys in chat. Do not open pull r
 
 ## Note: episode 3 (not in the repo)
 Episode 3, "He Gave Our Christmas Chicken a NAME… Now Nobody Can Cook Him" (Cee names the Christmas chicken "Chairman"), was made on 20 Dec 2026 but could not be saved here. Episode 4 (Championship Man, Man United) is in the repo. Number new episodes from ep05 and do not repeat either story.
+
+## Playlists (put a `**Playlist:**` line in every youtube.md, one or more of these)
+- **All Episodes 📺**: every episode, oldest first.
+- **Jean & Cee: Married Life 😂**: episodes mainly about the couple.
+- **Kids & Siblings 👧👦**: Tobi and Ada episodes.
+- **Holiday Specials 🎉**: Christmas, New Year, Easter, Sallah and other holiday episodes.
