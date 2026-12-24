@@ -1,10 +1,10 @@
 // Episode 2: "Jean Lent Her Husband Two Hundred Thousand Naira And Complained About It Every Day"
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {loadHouseFonts} from '../../fonts/fonts';
 import script from '../../../episodes/ep02-naira-loan/script.json';
 import timings from '../../../episodes/ep02-naira-loan/timings.json';
-import {FPS, Who, Staging, Timeline, buildTimeline, at, castAt, mouthAt, camAt, currentScene, Actor, Captions, PlaceLabel, popIn, HEIGHT} from '../../engine/engine';
+import {Audio, FPS, Who, Staging, Timeline, buildTimeline, at, castAt, mouthAt, camAt, currentScene, Actor, Captions, PlaceLabel, popIn, HEIGHT} from '../../engine/engine';
 import {Home, Market, MarketFront, Shoes, Church, Walk, Electronics, Road} from '../../backgrounds/backgrounds';
 import {K} from '../../characters/characters';
 

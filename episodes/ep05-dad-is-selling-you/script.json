@@ -1,0 +1,212 @@
+[
+ {
+  "n": 1,
+  "who": "Tobi",
+  "place": "cold",
+  "tag": "shouting",
+  "text": "Twenty thousand naira? For a whole me?"
+ },
+ {
+  "n": 2,
+  "who": "Cee",
+  "place": "passage",
+  "tag": "casually",
+  "text": "Yes, my brother. Fifteen years old. Drinks too much. Makes noise all night."
+ },
+ {
+  "n": 3,
+  "who": "Ada",
+  "place": "passage",
+  "tag": "whispers",
+  "text": "Fifteen? Noise? That is Tobi!"
+ },
+ {
+  "n": 4,
+  "who": "Cee",
+  "place": "passage",
+  "tag": "sighs",
+  "text": "And every morning, he refuses to start. Just come tomorrow and carry him."
+ },
+ {
+  "n": 5,
+  "who": "Ada",
+  "place": "bedroom",
+  "tag": "urgently",
+  "text": "Tobi, pack your things. Daddy has sold you."
+ },
+ {
+  "n": 6,
+  "who": "Tobi",
+  "place": "bedroom",
+  "tag": "laughs",
+  "text": "Sold me? Ada, go and sleep."
+ },
+ {
+  "n": 7,
+  "who": "Ada",
+  "place": "bedroom",
+  "tag": "seriously",
+  "text": "Fifteen years old. Drinks too much. Refuses to start in the morning."
+ },
+ {
+  "n": 8,
+  "who": "Tobi",
+  "place": "bedroom",
+  "tag": "nervous",
+  "text": "That is very specific."
+ },
+ {
+  "n": 9,
+  "who": "Ada",
+  "place": "bedroom",
+  "tag": "sadly",
+  "text": "I will not tell you the price. It will pain you."
+ },
+ {
+  "n": 10,
+  "who": "Tobi",
+  "place": "bedroom",
+  "tag": "panicked",
+  "text": "Ada, help me! What do I do?"
+ },
+ {
+  "n": 11,
+  "who": "Ada",
+  "place": "bedroom",
+  "tag": "slyly",
+  "text": "Become useful. And my advice is not free. I accept payment in meat."
+ },
+ {
+  "n": 12,
+  "who": "Jean",
+  "place": "kitchen",
+  "tag": "confused",
+  "text": "Tobi? It is five in the morning. Why are you mopping the ceiling?"
+ },
+ {
+  "n": 13,
+  "who": "Tobi",
+  "place": "kitchen",
+  "tag": "overly cheerful",
+  "text": "Good morning, beautiful mother! I hardly drink anything these days!"
+ },
+ {
+  "n": 14,
+  "who": "Cee",
+  "place": "kitchen",
+  "tag": "suspicious",
+  "text": "Tobi, what did you break? Just tell me how much."
+ },
+ {
+  "n": 15,
+  "who": "Tobi",
+  "place": "kitchen",
+  "tag": "nervous laugh",
+  "text": "Nothing, Daddy! I am very cheap to maintain!"
+ },
+ {
+  "n": 16,
+  "who": "Ada",
+  "place": "kitchen",
+  "tag": "smug",
+  "text": "Two pieces today. Information is expensive."
+ },
+ {
+  "n": 17,
+  "who": "Gateman",
+  "place": "compound",
+  "tag": "cheerful",
+  "text": "Good afternoon! I have come to carry him. I even brought a wheelbarrow."
+ },
+ {
+  "n": 18,
+  "who": "Tobi",
+  "place": "compound",
+  "tag": "shocked",
+  "text": "Mister Bayo? You are the buyer?"
+ },
+ {
+  "n": 19,
+  "who": "Gateman",
+  "place": "compound",
+  "tag": "proudly",
+  "text": "Twenty thousand naira, cash. I will keep him behind the gate, under a nylon, so rain will not beat him."
+ },
+ {
+  "n": 20,
+  "who": "Tobi",
+  "place": "compound",
+  "tag": "shouting",
+  "text": "Twenty thousand naira? For a whole me?"
+ },
+ {
+  "n": 21,
+  "who": "Tobi",
+  "place": "compound",
+  "tag": "pleading",
+  "text": "Daddy, please! I will drink less! I will start in the morning!"
+ },
+ {
+  "n": 22,
+  "who": "Cee",
+  "place": "compound",
+  "tag": "confused",
+  "text": "Tobi, who is selling you? I am selling Big Boy. My old generator!"
+ },
+ {
+  "n": 23,
+  "who": "Jean",
+  "place": "compound",
+  "tag": "laughing",
+  "text": "Twenty thousand for you? My son, who has that kind of money to waste?"
+ },
+ {
+  "n": 24,
+  "who": "Tobi",
+  "place": "compound",
+  "tag": "angry",
+  "text": "Ada! When did you know it was the generator?"
+ },
+ {
+  "n": 25,
+  "who": "Ada",
+  "place": "compound",
+  "tag": "smug",
+  "text": "Before the second piece of meat."
+ },
+ {
+  "n": 26,
+  "who": "Jean",
+  "place": "night",
+  "tag": "calmly",
+  "text": "Cee, they have taken the light. Put on the generator."
+ },
+ {
+  "n": 27,
+  "who": "Cee",
+  "place": "night",
+  "tag": "slowly, realizing",
+  "text": "Ah. The generator."
+ },
+ {
+  "n": 28,
+  "who": "Tobi",
+  "place": "night",
+  "tag": "smug",
+  "text": "You see? You sold the wrong one."
+ },
+ {
+  "n": 29,
+  "who": "Ada",
+  "place": "night",
+  "tag": "whispers",
+  "text": "Hello, Mister Bayo? Do you do exchange? Fifteen years old. Drinks too much."
+ },
+ {
+  "n": 30,
+  "who": "Ada",
+  "place": "night",
+  "tag": "cheeky",
+  "text": "So, my people. Keep him, or swap him?"
+ }
+]

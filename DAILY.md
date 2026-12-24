@@ -50,6 +50,7 @@ YouTube's "inauthentic content" rule (July 2026: generic or repetitive; unsatisf
 - Copy voices to `public/epNN/voice/`, new sfx to `public/sfx/`.
 
 ## 4. Build
+- Newest model with a cold open before the title: `src/episodes/ep05/Ep05.tsx` (`buildTimeline` options `cold: 1, trim: true`; import `Audio` from the engine). Tobi and Ada work in the engine; shared props are in `src/props/props.tsx`.
 - Copy `src/episodes/ep02/Ep02.tsx` as the model to `src/episodes/epNN/EpNN.tsx`: staging per place, a beat for every sentence (pose/expression/camera/overlay timed to a word), a running visual gag, sound effects, title card with the episode title, end card. New places: add a background to `src/backgrounds/backgrounds.tsx` in the same flat style.
 - Register in `src/Root.tsx`. `npx tsc --noEmit -p .` must pass.
 - Render 8–10 stills across the episode and LOOK at them: characters on screen, nothing covering faces, captions readable, overlays at the right time. Fix problems before rendering.
@@ -65,7 +66,7 @@ YouTube's "inauthentic content" rule (July 2026: generic or repetitive; unsatisf
 - Final message in plain words: the title, a one-line idea of the story, the GitHub link to the episode folder, and "ready for you to upload". If anything failed, say exactly what and stop.
 
 ## Note: episode 3 (not in the repo)
-Episode 3, "He Gave Our Christmas Chicken a NAME… Now Nobody Can Cook Him" (Cee names the Christmas chicken "Chairman"), was made on 20 Dec 2026 but could not be saved here. Episode 4 (Championship Man, Man United) is in the repo. Number new episodes from ep05 and do not repeat either story.
+Episode 3, "He Gave Our Christmas Chicken a NAME… Now Nobody Can Cook Him" (Cee names the Christmas chicken "Chairman"), was made on 20 Dec 2026 but could not be saved here. Episode 4 (Championship Man, Man United) is in the repo. Number new episodes from ep06 (ep05 "Daddy Has Sold You" is in the repo) and do not repeat these stories. The channel trailer (`episodes/trailer-welcome`) is done; do not make it again.
 
 ## Playlists (put a `**Playlist:**` line in every youtube.md, one or more of these)
 - **All Episodes 📺**: every episode, oldest first.

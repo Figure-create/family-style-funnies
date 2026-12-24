@@ -1,10 +1,10 @@
 // Remake: "The Cupboard Doors" — Cee leaves every cupboard open; Jean has had enough.
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {loadHouseFonts} from '../../fonts/fonts';
 import script from '../../../episodes/remake-cupboard-doors/script.json';
 import timings from '../../../episodes/remake-cupboard-doors/timings.json';
-import {FPS, Who, Staging, Timeline, buildTimeline, at, castAt, mouthAt, camAt, currentScene, Actor, Captions, PlaceLabel, popIn} from '../../engine/engine';
+import {Audio, FPS, Who, Staging, Timeline, buildTimeline, at, castAt, mouthAt, camAt, currentScene, Actor, Captions, PlaceLabel, popIn} from '../../engine/engine';
 import {Kitchen} from '../../backgrounds/backgrounds';
 import {K} from '../../characters/characters';
 

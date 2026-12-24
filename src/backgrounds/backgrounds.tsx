@@ -327,3 +327,103 @@ export const Kitchen: React.FC<{doors?: number[]; fridge?: number}> = ({doors = 
 		</Svg>
 	);
 };
+
+// ── PASSAGE: cut-away house. Corridor on the left, parlour on the right, dividing wall at x 900–930 ──
+export const Passage: React.FC = () => (
+	<Svg>
+		<rect width={915} height={1080} fill="#C9B0D8" />
+		{Array.from({length: 8}).map((_, i) => <path key={i} d={`M${50 + i * 115} 0 L${50 + i * 115} 884`} stroke="#BBA0CC" strokeWidth={22} />)}
+		<rect x={915} width={1005} height={1080} fill="#EFE3CC" />
+		<rect y={900} width={915} height={180} fill="#8F6B4A" />
+		<rect x={915} y={900} width={1005} height={180} fill="#B98A5E" />
+		<path d="M0 892 L1920 892" stroke={K} strokeWidth={14} />
+		{/* corridor: a door, a photo, a shoe rack */}
+		<rect x={110} y={330} width={250} height={556} fill="#8A5A3C" stroke={K} strokeWidth={S} />
+		<rect x={140} y={365} width={190} height={210} fill="#7A4D32" stroke={K} strokeWidth={4} />
+		<rect x={140} y={620} width={190} height={220} fill="#7A4D32" stroke={K} strokeWidth={4} />
+		<circle cx={336} cy={600} r={12} fill="#F4D35E" stroke={K} strokeWidth={4} />
+		<rect x={470} y={310} width={190} height={150} fill="#fff" stroke="#C99A55" strokeWidth={12} />
+		{[['#B9A3D8', 505], ['#4C9A3C', 545], ['#F08A24', 585], ['#F27BA6', 622]].map(([c, x]: any, i) => (
+			<g key={x}><rect x={x - 15} y={402 + (i === 3 ? 14 : 0)} width={30} height={46} rx={8} fill={c} stroke={K} strokeWidth={3} /><circle cx={x} cy={386 + (i === 3 ? 14 : 0)} r={15} fill="#B97A4E" stroke={K} strokeWidth={3} /></g>
+		))}
+		{/* parlour: window, armchair, small table */}
+		<rect x={1010} y={230} width={230} height={210} fill="#2C3E6B" stroke={K} strokeWidth={S} />
+		<circle cx={1175} cy={295} r={28} fill="#FFF3B0" stroke={K} strokeWidth={4} />
+		<path d="M1125 230 L1125 440 M1010 335 L1240 335" stroke="#fff" strokeWidth={9} />
+		<path d="M985 210 L1040 210 L1020 460 L985 460 Z M1265 210 L1210 210 L1230 460 L1265 460 Z" fill="#E2574C" stroke={K} strokeWidth={4} />
+		<rect x={1560} y={540} width={300} height={270} rx={40} fill="#2F4E8C" stroke={K} strokeWidth={S} />
+		<rect x={1540} y={700} width={340} height={150} rx={26} fill="#3A5DA0" stroke={K} strokeWidth={S} />
+		<path d="M1575 850 L1575 890 M1845 850 L1845 890" stroke={K} strokeWidth={14} />
+		<path d="M1380 0 L1380 120" stroke={K} strokeWidth={6} />
+		<path d="M1310 180 L1450 180 L1415 115 L1345 115 Z" fill="#F4D35E" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+		{/* dividing wall */}
+		<rect x={898} y={-10} width={34} height={910} fill="#F7EEDC" stroke={K} strokeWidth={S} />
+	</Svg>
+);
+
+// ── BEDROOM: the bunk bed Tobi and Ada share ──
+export const Bedroom: React.FC = () => (
+	<Svg>
+		<rect width={1920} height={1080} fill="#9FC2D8" />
+		<rect y={900} width={1920} height={180} fill="#A97B55" />
+		<rect y={884} width={1920} height={18} fill="#E8E0D0" stroke={K} strokeWidth={S} />
+		<ellipse cx={980} cy={990} rx={520} ry={62} fill="#E2574C" stroke={K} strokeWidth={S} />
+		<ellipse cx={980} cy={990} rx={430} ry={44} fill="none" stroke="#F4D35E" strokeWidth={8} />
+		{/* bunk bed */}
+		<path d="M70 200 L70 890 M620 200 L620 890" stroke={K} strokeWidth={34} strokeLinecap="round" />
+		<path d="M70 200 L70 890 M620 200 L620 890" stroke="#8A5A3C" strokeWidth={24} strokeLinecap="round" />
+		{[[330, '#F27BA6', '#D45A88'], [660, '#F08A24', '#C96A10']].map(([y, a, b]: any) => (
+			<g key={y}>
+				<rect x={60} y={y + 60} width={572} height={44} fill="#8A5A3C" stroke={K} strokeWidth={S} />
+				<rect x={84} y={y} width={524} height={62} rx={16} fill="#fff" stroke={K} strokeWidth={S} />
+				<rect x={96} y={y - 38} width={130} height={62} rx={24} fill="#FBF6EC" stroke={K} strokeWidth={S} />
+				<path d={`M240 ${y - 8} Q420 ${y - 34} 610 ${y - 4} L610 ${y + 66} L240 ${y + 66} Z`} fill={a} stroke={K} strokeWidth={S} strokeLinejoin="round" />
+				<path d={`M330 ${y - 16} L330 ${y + 62} M430 ${y - 20} L430 ${y + 62} M530 ${y - 14} L530 ${y + 62}`} stroke={b} strokeWidth={8} />
+			</g>
+		))}
+		<path d="M520 890 L520 400 M590 890 L590 400 M520 500 L590 500 M520 600 L590 600 M520 700 L590 700 M520 800 L590 800" stroke={K} strokeWidth={12} strokeLinecap="round" />
+		{/* window, poster, desk */}
+		<rect x={820} y={190} width={260} height={210} fill="#2C3E6B" stroke={K} strokeWidth={S} />
+		<circle cx={1010} cy={255} r={30} fill="#FFF3B0" stroke={K} strokeWidth={4} />
+		<path d="M950 190 L950 400 M820 295 L1080 295" stroke="#fff" strokeWidth={10} />
+		<rect x={1250} y={170} width={200} height={260} fill="#F4D35E" stroke={K} strokeWidth={S} transform="rotate(3 1350 300)" />
+		<circle cx={1350} cy={270} r={60} fill="#F08A24" stroke={K} strokeWidth={S} />
+		<path d="M1290 270 L1410 270 M1350 210 L1350 330 M1306 230 Q1350 270 1306 312 M1394 230 Q1350 270 1394 312" stroke={K} strokeWidth={4} fill="none" />
+		<text x={1350} y={392} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={36} fill={K} transform="rotate(3 1350 300)">HOOPS</text>
+		<rect x={1500} y={640} width={360} height={26} fill="#C99A55" stroke={K} strokeWidth={S} />
+		<path d="M1530 666 L1530 890 M1830 666 L1830 890" stroke={K} strokeWidth={18} />
+		{['#E2574C', '#2E7D4F', '#7E5FA8'].map((c, i) => <rect key={c} x={1540 + i * 6} y={612 - i * 28} width={130} height={28} fill={c} stroke={K} strokeWidth={4} />)}
+		<path d="M1770 640 L1770 570" stroke={K} strokeWidth={10} />
+		<path d="M1715 570 L1825 570 L1800 500 L1740 500 Z" fill="#F4D35E" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+	</Svg>
+);
+
+// ── COMPOUND: front of the house, with the gate on the right ──
+export const Compound: React.FC = () => (
+	<Svg>
+		<Sky />
+		<Cloud x={1130} y={80} s={1.2} />
+		<Cloud x={1600} y={150} />
+		{/* neighbour's roof and tree over the wall */}
+		<path d="M1230 470 L1400 350 L1570 470 Z" fill="#C79A7A" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+		<path d="M1040 480 L1040 380" stroke={K} strokeWidth={22} />
+		<path d="M940 400 Q930 300 1010 300 Q1040 230 1090 300 Q1170 300 1140 400 Z" fill="#6FA86A" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+		{/* fence and gate */}
+		<rect x={860} y={460} width={1080} height={420} fill="#E8C9A0" stroke={K} strokeWidth={S} />
+		<rect x={860} y={440} width={1080} height={30} fill="#C99A55" stroke={K} strokeWidth={S} />
+		<rect x={1440} y={400} width={420} height={480} fill="#2C3E6B" stroke={K} strokeWidth={S} />
+		<path d="M1650 400 L1650 880" stroke={K} strokeWidth={S} />
+		{[1480, 1530, 1580, 1690, 1740, 1790].map((x) => <path key={x} d={`M${x + 15} 440 L${x + 15} 840`} stroke="#4A5F96" strokeWidth={14} />)}
+		{/* house */}
+		<path d="M-40 170 L420 30 L930 170 Z" fill="#C0392B" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+		<rect x={-20} y={170} width={890} height={710} fill="#F6E3B8" stroke={K} strokeWidth={S} />
+		<rect x={360} y={360} width={250} height={520} fill="#8A5A3C" stroke={K} strokeWidth={S} />
+		<rect x={388} y={392} width={194} height={200} fill="#7A4D32" stroke={K} strokeWidth={4} />
+		<circle cx={584} cy={640} r={12} fill="#F4D35E" stroke={K} strokeWidth={4} />
+		{[70, 670].map((x) => <g key={x}><rect x={x} y={330} width={170} height={190} fill="#9ED3F0" stroke={K} strokeWidth={S} /><path d={`M${x + 85} 330 L${x + 85} 520 M${x} 425 L${x + 170} 425`} stroke="#fff" strokeWidth={9} /></g>)}
+		{/* ground */}
+		<rect y={880} width={1920} height={200} fill="#D9C4A0" />
+		<path d="M0 880 L1920 880" stroke={K} strokeWidth={S} />
+		<path d="M120 960 L260 960 M700 1020 L860 1020 M1340 1000 L1500 1000" stroke="#C4AC84" strokeWidth={8} strokeLinecap="round" />
+	</Svg>
+);

@@ -1,40 +1,58 @@
 // Family Style Funnies — reusable episode engine.
 // Turns script.json + timings.json (from WhisperX) into a timeline, then works out, for any moment,
 // where everyone stands, how they pose, whose mouth is moving, where the camera looks, and what the captions say.
-import React from 'react';
-import {Jean, Cee, Trader, Gateman, Expr, K} from '../characters/characters';
+import React, {createContext, useContext} from 'react';
+import {Audio as RemotionAudio} from 'remotion';
+import {Jean, Cee, Trader, Gateman, Tobi, Ada, Expr, K} from '../characters/characters';
 
 export const FPS = 30;
-export type Who = 'Jean' | 'Cee' | 'Trader' | 'Gateman';
+export type Who = 'Jean' | 'Cee' | 'Trader' | 'Gateman' | 'Tobi' | 'Ada';
+
+// Wrap an episode in <Clean.Provider value> to reuse its pictures elsewhere (the trailer) without sound, captions or labels.
+export const Clean = createContext(false);
+export const Audio: typeof RemotionAudio = ((props: any) => (useContext(Clean) ? null : <RemotionAudio {...props} />)) as any;
 export type Word = {w: string; s: number; e: number};
-export type Line = {n: number; who: Who; place: string; text: string; file: string; start: number; end: number; words: Word[]};
+export type Line = {n: number; who: Who; place: string; text: string; file: string; start: number; end: number; words: Word[]; clip: number};
 export type Scene = {place: string; start: number; end: number};
 export type CastState = {x: number; pose: string; expr: Expr; look: number; flip?: boolean; hidden?: boolean};
 export type Cam = {z: number; fx: number; fy?: number};
 export type At = {line: number; word?: string; occ?: number; edge?: 'start' | 'end'; offset?: number};
 export type Beat = {at?: string | number; occ?: number; cast?: Partial<Record<Who, Partial<CastState>>>; cam?: Cam | 'wide'};
-export type Timeline = {lines: Line[]; scenes: Scene[]; duration: number; titleEnd: number; endCardStart: number};
+export type Timeline = {lines: Line[]; scenes: Scene[]; duration: number; titleStart: number; titleEnd: number; endCardStart: number};
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 
-export function buildTimeline(script: any[], timings: any[], o = {title: 3, establish: 1.0, gap: 0.3, endHold: 0.8, endCard: 5}): Timeline {
-	let t = o.title;
+// `cold`: how many opening lines play before the title card. `trim`: cut the silence at both ends of every voice clip
+// (each line then has `clip`, the seconds to skip at the start of its mp3; `keepHead` on a line keeps a laugh or gasp before the first word).
+export function buildTimeline(script: any[], timings: any[], o: {title: number; establish: number; gap: number; endHold: number; endCard: number; cold?: number; trim?: boolean} = {title: 3, establish: 1.0, gap: 0.3, endHold: 0.8, endCard: 5}): Timeline {
+	const cold = o.cold ?? 0;
+	let t = cold ? 0 : o.title;
+	let titleStart = 0, titleEnd = o.title;
 	const lines: Line[] = [];
 	const scenes: Scene[] = [];
 	script.forEach((l: any, i: number) => {
 		const tm = timings.find((x: any) => x.n === l.n);
-		if (i === 0 || script[i - 1].place !== l.place) {
-			if (scenes.length) scenes[scenes.length - 1].end = t;
-			scenes.push({place: l.place, start: t, end: 0});
-			t += o.establish;
+		const afterTitle = cold > 0 && i === cold;
+		if (afterTitle) {
+			titleStart = t;
+			titleEnd = t = t + o.title;
 		}
+		if (i === 0 || script[i - 1].place !== l.place) {
+			const from = afterTitle ? t - 0.3 : t; // the new place is already there when the title fades
+			if (scenes.length) scenes[scenes.length - 1].end = from;
+			scenes.push({place: l.place, start: from, end: 0});
+			if (i >= cold) t += l.establish ?? o.establish;
+		}
+		const spoken = tm.words.filter((w: any) => w.s >= 0);
+		const clip = o.trim && !l.keepHead ? Math.max(0, spoken[0].s - 0.08) : 0;
+		const dur = (o.trim ? Math.min(tm.dur, spoken[spoken.length - 1].e + 0.18) : tm.dur) - clip;
 		const start = t;
-		lines.push({n: l.n, who: l.who, place: l.place, text: l.text, file: tm.file, start, end: start + tm.dur, words: tm.words.filter((w: any) => w.s >= 0).map((w: any) => ({w: w.w, s: start + w.s, e: start + w.e}))});
-		t = start + tm.dur + (l.pause ?? o.gap);
+		lines.push({n: l.n, who: l.who, place: l.place, text: l.text, file: tm.file, start, end: start + dur, clip, words: spoken.map((w: any) => ({w: w.w, s: start - clip + w.s, e: start - clip + w.e}))});
+		t = start + dur + (l.pause ?? o.gap);
 	});
 	const endCardStart = t + o.endHold;
 	scenes[scenes.length - 1].end = endCardStart;
-	return {lines, scenes, duration: endCardStart + o.endCard, titleEnd: o.title, endCardStart};
+	return {lines, scenes, duration: endCardStart + o.endCard, titleStart, titleEnd, endCardStart};
 }
 
 // Absolute time (seconds) of a word in a line, e.g. at(tl, {line: 4, word: 'handbag'}).
@@ -128,9 +146,9 @@ export function camAt(tl: Timeline, st: Staging, t: number, castX: (who: Who, t:
 	return {z, fx: Math.min(Math.max(fx, 960 / z), 1920 - 960 / z), fy: Math.min(Math.max(fy, 540 / z), 1080 - 540 / z)};
 }
 
-export const HEIGHT: Record<Who, number> = {Jean: 560, Cee: 610, Trader: 560, Gateman: 610};
-const WIDTH: Record<Who, number> = {Jean: 200 / 400, Cee: 260 / 440, Trader: 220 / 400, Gateman: 240 / 430};
-const COMP: Record<Who, React.FC<any>> = {Jean, Cee, Trader, Gateman};
+export const HEIGHT: Record<Who, number> = {Jean: 560, Cee: 610, Trader: 560, Gateman: 610, Tobi: 520, Ada: 430};
+const WIDTH: Record<Who, number> = {Jean: 200 / 400, Cee: 260 / 440, Trader: 220 / 400, Gateman: 240 / 430, Tobi: 200 / 400, Ada: 200 / 400};
+const COMP: Record<Who, React.FC<any>> = {Jean, Cee, Trader, Gateman, Tobi, Ada};
 
 // Draws one character standing with feet at y=960, centred on x, breathing gently.
 export const Actor: React.FC<{who: Who; s: CastState; mouth: number; t: number; extra?: any; floor?: number}> = ({who, s, mouth, t, extra, floor = 960}) => {
@@ -146,12 +164,13 @@ export const Actor: React.FC<{who: Who; s: CastState; mouth: number; t: number; 
 	);
 };
 
-export const NAME_COLOR: Record<Who, string> = {Jean: '#9B85BD', Cee: '#3F8A33', Trader: '#E8762D', Gateman: '#2C3E6B'};
+export const NAME_COLOR: Record<Who, string> = {Jean: '#9B85BD', Cee: '#3F8A33', Trader: '#E8762D', Gateman: '#2C3E6B', Tobi: '#D9741A', Ada: '#D45A88'};
 
 // Captions with the word being spoken highlighted.
 export const Captions: React.FC<{tl: Timeline; t: number; gap?: number}> = ({tl, t, gap = 0.3}) => {
+	const clean = useContext(Clean);
 	const l = currentLine(tl, t);
-	if (!l || t > l.end + gap || t < l.start - 0.05) return null;
+	if (clean || !l || t > l.end + gap || t < l.start - 0.05) return null;
 	const text = l.text.split(' ');
 	let wi = 0;
 	return (
@@ -180,9 +199,10 @@ export const Captions: React.FC<{tl: Timeline; t: number; gap?: number}> = ({tl,
 
 // A label in the top-left when a new place begins.
 export const PlaceLabel: React.FC<{tl: Timeline; t: number; names: Record<string, string>}> = ({tl, t, names}) => {
+	const clean = useContext(Clean);
 	const s = currentScene(tl, t);
 	const p = t - s.start;
-	if (p < 0 || p > 2.6) return null;
+	if (clean || !names[s.place] || p < 0 || p > 2.6) return null;
 	const slide = p < 0.3 ? (1 - p / 0.3) * -500 : p > 2.3 ? ((p - 2.3) / 0.3) * -500 : 0;
 	return (
 		<div style={{position: 'absolute', left: 50 + slide, top: 46, background: '#F4D35E', border: `5px solid ${K}`, borderRadius: 18, padding: '10px 28px', fontFamily: 'Fredoka, Arial Rounded MT Bold, sans-serif', fontWeight: 700, fontSize: 46, color: K, boxShadow: '0 6px 0 rgba(0,0,0,.25)'}}>
