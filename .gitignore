@@ -1,7 +1,7 @@
 *.mp4
 .remotion/
-.venv-whisperx/
-node_modules/
+.venv-whisperx
+node_modules
 out/
 test/
 family-style-funnies-backup.zip
