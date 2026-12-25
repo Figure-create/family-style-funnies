@@ -1,4 +1,5 @@
 # Family Style Funnies — house rules
+> **NO KIDS FOR NOW (owner, 25 Dec 2026):** do not use Tobi or Ada in any episode, trailer, thumbnail or title until the owner says so. Episodes are Jean & Cee (plus the Trader, Mr Bayo or new adult side characters).
 
 Faceless 2D cartoon comedy channel. Every episode must look and sound the same.
 
