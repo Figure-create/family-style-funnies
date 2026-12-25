@@ -1,5 +1,5 @@
 # Episode (Wednesday, Friday) — instructions for the scheduled run
-> **NO KIDS FOR NOW (owner, 25 Dec 2026):** do not use Tobi or Ada in any episode, trailer, thumbnail or title until the owner says so. Episodes are Jean & Cee (plus the Trader, Mr Bayo or new adult side characters).
+> **NO KIDS FOR NOW (owner, 25 Dec 2026):** do not use Tobi or Ada in any episode, trailer, thumbnail or title until the owner says so. Episodes are **Jean & Cee only**: no Trader, no Mr Bayo and no other side characters (in stories, pop-ups, flashbacks or thumbnails) until the owner says so.
 
 You are making ONE new Family Style Funnies episode, start to finish, with nobody watching. Follow CLAUDE.md (house style and owner rules) exactly.
 Never upload anything to YouTube. Never ask for keys in chat. Do not open pull requests: commit straight to `main`.
