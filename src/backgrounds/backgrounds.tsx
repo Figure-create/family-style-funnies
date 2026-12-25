@@ -427,3 +427,34 @@ export const Compound: React.FC = () => (
 		<path d="M120 960 L260 960 M700 1020 L860 1020 M1340 1000 L1500 1000" stroke="#C4AC84" strokeWidth={8} strokeLinecap="round" />
 	</Svg>
 );
+
+// ── STUDY: Cee's work-from-home corner. Desk front is drawn separately (StudyDesk) so it hides legs. ──
+export const Study: React.FC = () => (
+	<Svg>
+		<rect width={1920} height={1080} fill="#F3D9B1" />
+		{Array.from({length: 10}).map((_, i) => <path key={i} d={`M${i * 200 + 100} 0 L${i * 200 + 100} 884`} stroke="#EBCB9C" strokeWidth={40} />)}
+		<rect y={900} width={1920} height={180} fill="#9C7450" />
+		<rect y={884} width={1920} height={18} fill="#E8E0D0" stroke={K} strokeWidth={S} />
+		{/* bookshelf */}
+		<rect x={90} y={200} width={330} height={690} fill="#8A5A3C" stroke={K} strokeWidth={S} />
+		{[0, 1, 2, 3].map((r) => (
+			<g key={r}>
+				<rect x={110} y={225 + r * 165} width={290} height={140} fill="#6E4630" stroke={K} strokeWidth={4} />
+				{['#E2574C', '#4C9A3C', '#F4D35E', '#3E6FB0', '#B9A3D8', '#F08A24'].slice(0, 4 + (r % 3)).map((c, i) => (
+					<rect key={i} x={122 + i * 44} y={255 + r * 165 + ((i * 17 + r * 7) % 25)} width={36} height={110 - ((i * 17 + r * 7) % 25)} fill={c} stroke={K} strokeWidth={3} />
+				))}
+			</g>
+		))}
+		{/* window */}
+		<rect x={1390} y={170} width={380} height={300} fill="#9ED3F0" stroke={K} strokeWidth={S} />
+		<Cloud x={1450} y={230} s={0.9} />
+		<path d="M1580 170 L1580 470 M1390 320 L1770 320" stroke="#fff" strokeWidth={12} />
+		<rect x={1390} y={170} width={380} height={300} fill="none" stroke={K} strokeWidth={S} />
+		{/* wall clock + certificate */}
+		<circle cx={760} cy={230} r={70} fill="#fff" stroke={K} strokeWidth={S} />
+		<path d="M760 230 L760 180 M760 230 L795 245" stroke={K} strokeWidth={7} strokeLinecap="round" />
+		<rect x={980} y={170} width={230} height={170} fill="#FFFDF4" stroke="#C99A55" strokeWidth={12} />
+		<path d="M1020 215 L1170 215 M1020 250 L1150 250 M1020 285 L1110 285" stroke="#C9C3B8" strokeWidth={8} strokeLinecap="round" />
+		<circle cx={1160} cy={295} r={18} fill="#E2574C" stroke={K} strokeWidth={3} />
+	</Svg>
+);

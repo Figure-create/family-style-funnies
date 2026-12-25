@@ -25,6 +25,6 @@
  {"n": 24, "who": "Jean", "place": "evening", "tag": "sweetly", "text": "The farm you feed in every meeting. Six months, level six. I played it for one hour. Level forty."},
  {"n": 25, "who": "Cee", "place": "evening", "tag": "devastated", "text": "Forty? You harvested my cows without me?"},
  {"n": 26, "who": "Jean", "place": "evening", "tag": "sweetly", "text": "Relax, my love. Tomorrow you get your stressful job back. And the rice is waiting for its rematch."},
- {"n": 27, "who": "Cee", "place": "evening", "tag": "panicked", "text": "Jean! It is moving again!"},
- {"n": 28, "who": "Jean", "place": "evening", "tag": "playful", "text": "So, who has the harder job? Team Jean or Team Cee?"}
+ {"n": 27, "who": "Cee", "place": "night", "tag": "panicked", "text": "Jean! It is moving again!"},
+ {"n": 28, "who": "Jean", "place": "night", "tag": "playful", "text": "So, who has the harder job? Team Jean or Team Cee?"}
 ]

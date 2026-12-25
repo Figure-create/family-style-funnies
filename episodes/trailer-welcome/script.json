@@ -1,79 +1,14 @@
 [
- {
-  "n": 1,
-  "who": "Jean",
-  "place": "hook",
-  "tag": "shouting",
-  "text": "Cee! Who ate the last piece of meat?"
- },
- {
-  "n": 2,
-  "who": "Cee",
-  "place": "hook",
-  "tag": "nervous",
-  "text": "Meat? Which meat?"
- },
- {
-  "n": 3,
-  "who": "Jean",
-  "place": "hello",
-  "tag": "warmly",
-  "text": "Welcome to Family Style Funnies! The cartoon about everyday family chaos."
- },
- {
-  "n": 4,
-  "who": "Cee",
-  "place": "hello",
-  "tag": "happy",
-  "text": "This is Jean, my wife. She is always right."
- },
- {
-  "n": 5,
-  "who": "Jean",
-  "place": "hello",
-  "tag": "smug",
-  "text": "And this is Cee, my husband. He is always guilty."
- },
- {
-  "n": 6,
-  "who": "Cee",
-  "place": "cast",
-  "tag": "cheerful",
-  "text": "Tobi is always hungry. Ada is always listening."
- },
- {
-  "n": 7,
-  "who": "Jean",
-  "place": "cast",
-  "tag": "playful",
-  "text": "The Trader always has a price. And Mister Bayo always has an opinion."
- },
- {
-  "n": 8,
-  "who": "Cee",
-  "place": "flash",
-  "tag": "excited",
-  "text": "Small problems. Big shouting. Plenty of laughter."
- },
- {
-  "n": 9,
-  "who": "Jean",
-  "place": "sub",
-  "tag": "warmly",
-  "text": "So subscribe, and join the family!"
- },
- {
-  "n": 10,
-  "who": "Cee",
-  "place": "sub",
-  "tag": "whispers",
-  "text": "And the meat? It was Mister Bayo."
- },
- {
-  "n": 11,
-  "who": "Gateman",
-  "place": "sub",
-  "tag": "offended",
-  "text": "Me? You gave me only the bone!"
- }
+ {"n": 1, "who": "Jean", "place": "hook", "tag": "shouting", "text": "Cee! Why is the TV remote inside the fridge?"},
+ {"n": 2, "who": "Cee", "place": "hook", "tag": "nervous", "text": "It was overheating. I was helping it."},
+ {"n": 3, "who": "Jean", "place": "hello", "tag": "warmly", "text": "Oh, hello! Welcome to Family Style Funnies."},
+ {"n": 4, "who": "Cee", "place": "hello", "tag": "happy", "text": "A cartoon about married life, and everyday family chaos."},
+ {"n": 5, "who": "Jean", "place": "hello", "tag": "smug", "text": "I am Jean. I am always right."},
+ {"n": 6, "who": "Cee", "place": "hello", "tag": "tired", "text": "I am Cee. I am always in trouble."},
+ {"n": 7, "who": "Jean", "place": "flash", "tag": "playful", "text": "Loans that never end."},
+ {"n": 8, "who": "Cee", "place": "flash", "tag": "laughing", "text": "Cupboard doors that never close."},
+ {"n": 9, "who": "Jean", "place": "flash", "tag": "excited", "text": "And rice that fights back."},
+ {"n": 10, "who": "Cee", "place": "sub", "tag": "warmly", "text": "So subscribe, and join the family!"},
+ {"n": 11, "who": "Jean", "place": "sub", "tag": "suspicious", "text": "Cee. Where is the remote now?"},
+ {"n": 12, "who": "Cee", "place": "sub", "tag": "whispers", "text": "In the freezer. It was still hot."}
 ]
