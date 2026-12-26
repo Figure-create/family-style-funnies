@@ -67,7 +67,7 @@ YouTube's "inauthentic content" rule (July 2026: generic or repetitive; unsatisf
 - Final message in plain words: the title, a one-line idea of the story, the GitHub link to the episode folder, and "ready for you to upload". If anything failed, say exactly what and stop.
 
 ## Note: episode 3 (not in the repo)
-Episode 3, "He Gave Our Christmas Chicken a NAME… Now Nobody Can Cook Him" (Cee names the Christmas chicken "Chairman"), was made on 20 Dec 2026 but could not be saved here. Episode 4 (Championship Man, Man United) is in the repo. Number new episodes from ep06 (ep05 "Daddy Has Sold You" is in the repo) and do not repeat these stories. The channel trailer (`episodes/trailer-welcome`) is done; do not make it again.
+Episode 3, "He Gave Our Christmas Chicken a NAME… Now Nobody Can Cook Him" (Cee names the Christmas chicken "Chairman"), was made on 20 Dec 2026 but could not be saved here. Episode 4 (Championship Man, Man United) is in the repo. Number new episodes from ep08 (ep05 "Daddy Has Sold You", ep06 "Swap Day" and ep07 "The Flower Knows" are in the repo) and do not repeat these stories. The channel trailer (`episodes/trailer-welcome`) is done; do not make it again.
 
 ## Playlists (put a `**Playlist:**` line in every youtube.md, one or more of these)
 - **All Episodes 📺**: every episode, oldest first.

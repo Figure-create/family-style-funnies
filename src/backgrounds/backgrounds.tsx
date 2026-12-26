@@ -16,7 +16,7 @@ const Cloud: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
 );
 
 // ── HOME: living room with the blue sofa from "I'm Not Hungry" ──
-export const Home: React.FC = () => (
+export const Home: React.FC<{lamp?: boolean}> = ({lamp = true}) => (
 	<Svg>
 		<rect width={1920} height={1080} fill="#EFE3CC" />
 		<rect y={900} width={1920} height={180} fill="#B98A5E" />
@@ -33,8 +33,12 @@ export const Home: React.FC = () => (
 		<rect x={1530} y={470} width={320} height={210} rx={8} fill="#1E1A1A" stroke={K} strokeWidth={S} />
 		<rect x={1546} y={486} width={288} height={178} fill="#3B4250" />
 		<rect x={1680} y={680} width={20} height={40} fill="#1E1A1A" />
-		<path d="M260 900 L260 640" stroke={K} strokeWidth={8} />
-		<path d="M200 640 L320 640 L290 540 L230 540 Z" fill="#F4D35E" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+		{lamp && (
+			<g>
+				<path d="M260 900 L260 640" stroke={K} strokeWidth={8} />
+				<path d="M200 640 L320 640 L290 540 L230 540 Z" fill="#F4D35E" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+			</g>
+		)}
 	</Svg>
 );
 
@@ -456,5 +460,82 @@ export const Study: React.FC = () => (
 		<rect x={980} y={170} width={230} height={170} fill="#FFFDF4" stroke="#C99A55" strokeWidth={12} />
 		<path d="M1020 215 L1170 215 M1020 250 L1150 250 M1020 285 L1110 285" stroke="#C9C3B8" strokeWidth={8} strokeLinecap="round" />
 		<circle cx={1160} cy={295} r={18} fill="#E2574C" stroke={K} strokeWidth={3} />
+	</Svg>
+);
+
+// A pink daisy in a clay pot, bottom centre at (x, y).
+export const PotFlower: React.FC<{x: number; y: number; s?: number; c?: string}> = ({x, y, s = 1, c = '#F27BA6'}) => (
+	<g transform={`translate(${x},${y}) scale(${s})`}>
+		<path d="M0 -110 L0 -250" stroke={K} strokeWidth={20} strokeLinecap="round" /><path d="M0 -110 L0 -250" stroke="#4C9A3C" strokeWidth={11} strokeLinecap="round" />
+		<path d="M0 -140 Q-70 -210 -100 -160 Q-60 -120 0 -140 Z M0 -165 Q70 -235 100 -185 Q60 -145 0 -165 Z" fill="#6FA86A" stroke={K} strokeWidth={5} strokeLinejoin="round" />
+		{Array.from({length: 9}).map((_, i) => <ellipse key={i} cx={0} cy={-46} rx={21} ry={36} fill={c} stroke={K} strokeWidth={5} transform={`translate(0,-290) rotate(${i * 40})`} />)}
+		<circle cx={0} cy={-290} r={30} fill="#F4D35E" stroke={K} strokeWidth={5} />
+		<path d="M-70 -110 L70 -110 L50 0 L-50 0 Z" fill="#C8693C" stroke={K} strokeWidth={5} strokeLinejoin="round" />
+		<rect x={-80} y={-128} width={160} height={30} rx={6} fill="#D97B4A" stroke={K} strokeWidth={5} />
+	</g>
+);
+
+// ── BALCONY: evening over the estate, with Jean's flower pots ──
+export const Balcony: React.FC = () => (
+	<Svg>
+		<Sky c="#6A5A9C" />
+		<rect y={420} width={1920} height={260} fill="#E8875A" />
+		<rect y={330} width={1920} height={90} fill="#A8688F" />
+		<circle cx={1500} cy={170} r={70} fill="#FFF3C4" stroke={K} strokeWidth={S} />
+		{[[430, 90], [700, 170], [980, 80], [1240, 210], [1760, 110]].map(([x, y]) => <path key={x} d={`M${x} ${y - 12} L${x} ${y + 12} M${x - 12} ${y} L${x + 12} ${y}`} stroke="#FFF3C4" strokeWidth={5} strokeLinecap="round" />)}
+		{[[420, 380, 260, '#5B4A73'], [660, 300, 230, '#6B5686'], [880, 440, 300, '#5B4A73'], [1170, 350, 240, '#6B5686'], [1400, 420, 300, '#5B4A73'], [1690, 320, 260, '#6B5686']].map(([x, y, w, c]: any, i) => (
+			<g key={i}>
+				<rect x={x} y={y} width={w} height={600} fill={c} stroke={K} strokeWidth={S} />
+				{[0, 1, 2, 3].map((r) => [0, 1, 2].map((k) => <rect key={r + '-' + k} x={x + 30 + k * ((w - 60) / 3) + 6} y={y + 34 + r * 76} width={36} height={42} fill={(r * 3 + k + i) % 3 ? '#F4D35E' : '#3A3150'} stroke={K} strokeWidth={3} />))}
+			</g>
+		))}
+		{/* railing */}
+		{Array.from({length: 26}).map((_, i) => <rect key={i} x={350 + i * 62} y={660} width={14} height={230} fill="#F7EEDC" stroke={K} strokeWidth={3} />)}
+		<rect x={320} y={640} width={1620} height={28} fill="#F7EEDC" stroke={K} strokeWidth={S} />
+		<rect y={884} width={1920} height={200} fill="#B9A08A" stroke={K} strokeWidth={S} />
+		<path d="M0 960 L1920 960 M260 884 L200 1080 M620 884 L590 1080 M980 884 L980 1080 M1340 884 L1370 1080 M1700 884 L1760 1080" stroke="#9A8270" strokeWidth={4} />
+		{/* wall and door */}
+		<rect x={-10} y={-10} width={340} height={900} fill="#EFE3CC" stroke={K} strokeWidth={S} />
+		<rect x={60} y={260} width={210} height={626} fill="#8A5A3C" stroke={K} strokeWidth={S} />
+		<rect x={86} y={290} width={158} height={280} fill="#F9E3A2" stroke={K} strokeWidth={S} />
+		<circle cx={244} cy={620} r={12} fill="#F4D35E" stroke={K} strokeWidth={4} />
+		<PotFlower x={960} y={915} s={0.75} c="#F4A24C" />
+		<PotFlower x={1560} y={915} s={0.95} />
+		<PotFlower x={1770} y={915} s={0.75} c="#B9A3D8" />
+	</Svg>
+);
+
+// ── COUPLE'S BEDROOM: a double bed seen from its foot. `Blanket` goes in front of the sleepers. ──
+export const CoupleBedroom: React.FC = () => (
+	<Svg>
+		<rect width={1920} height={1080} fill="#C9D3EA" />
+		<rect y={900} width={1920} height={180} fill="#B98A5E" />
+		<rect y={884} width={1920} height={18} fill="#A9B5D0" stroke={K} strokeWidth={S} />
+		<rect x={120} y={150} width={270} height={300} fill="#2C3E6B" stroke={K} strokeWidth={S} />
+		<path d="M290 215 A45 45 0 1 0 320 290 A36 36 0 1 1 290 215 Z" fill="#FFF3C4" stroke={K} strokeWidth={4} />
+		<path d="M90 130 L190 130 Q180 300 110 470 L90 470 Z M420 130 L320 130 Q330 300 400 470 L420 470 Z" fill="#E3708F" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+		<rect x={80} y={118} width={350} height={20} rx={8} fill="#8A5A3C" stroke={K} strokeWidth={4} />
+		<rect x={1540} y={170} width={210} height={170} fill="#fff" stroke="#C99A55" strokeWidth={14} />
+		<path d="M1645 300 Q1590 260 1600 230 Q1620 205 1645 235 Q1670 205 1690 230 Q1700 260 1645 300 Z" fill="#E2574C" stroke={K} strokeWidth={4} />
+		<path d="M480 900 L480 440 Q960 330 1440 440 L1440 900 Z" fill="#8A5A3C" stroke={K} strokeWidth={S} />
+		<path d="M520 900 L520 474 Q960 374 1400 474 L1400 900 Z" fill="#A06B48" stroke={K} strokeWidth={4} />
+		<rect x={570} y={560} width={370} height={180} rx={50} fill="#fff" stroke={K} strokeWidth={S} />
+		<rect x={980} y={560} width={370} height={180} rx={50} fill="#fff" stroke={K} strokeWidth={S} />
+		{[250, 1500].map((x) => (
+			<g key={x}>
+				<rect x={x} y={700} width={180} height={195} rx={6} fill="#8A5A3C" stroke={K} strokeWidth={S} />
+				<path d={`M${x + 14} 790 L${x + 166} 790`} stroke={K} strokeWidth={4} />
+				<path d={`M${x + 90} 700 L${x + 90} 640`} stroke={K} strokeWidth={8} />
+				<path d={`M${x + 40} 640 L${x + 140} 640 L${x + 118} 560 L${x + 62} 560 Z`} fill="#F4D35E" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+			</g>
+		))}
+	</Svg>
+);
+export const Blanket: React.FC = () => (
+	<Svg>
+		<path d="M470 740 Q600 700 760 728 Q960 752 1160 722 Q1320 700 1450 740 L1470 960 L450 960 Z" fill="#4E8FB8" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+		<path d="M470 740 Q600 700 760 728 Q960 752 1160 722 Q1320 700 1450 740 L1454 790 Q1320 752 1160 774 Q960 802 760 780 Q600 752 466 790 Z" fill="#F7EEDC" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+		{[560, 760, 960, 1160, 1360].map((x) => <circle key={x} cx={x} cy={870} r={24} fill="#F4D35E" stroke={K} strokeWidth={4} />)}
+		<path d="M440 1080 L440 950 L1480 950 L1480 1080" fill="#8A5A3C" stroke={K} strokeWidth={S} />
 	</Svg>
 );

@@ -1,0 +1,212 @@
+[
+ {
+  "n": 1,
+  "who": "Jean",
+  "place": "cold",
+  "tag": "shocked",
+  "text": "Wait. Why is this flower wearing my husband's shoes?"
+ },
+ {
+  "n": 2,
+  "who": "Jean",
+  "place": "home",
+  "tag": "excited",
+  "text": "Cee! I just heard something. Something very, very big!"
+ },
+ {
+  "n": 3,
+  "who": "Cee",
+  "place": "home",
+  "tag": "casually",
+  "text": "Okay."
+ },
+ {
+  "n": 4,
+  "who": "Jean",
+  "place": "home",
+  "tag": "offended",
+  "text": "Okay? You are not going to ask me?"
+ },
+ {
+  "n": 5,
+  "who": "Cee",
+  "place": "home",
+  "tag": "calmly",
+  "text": "Is it our business?"
+ },
+ {
+  "n": 6,
+  "who": "Jean",
+  "place": "home",
+  "tag": "hesitant",
+  "text": "No. And I swore not to tell anybody. Especially you."
+ },
+ {
+  "n": 7,
+  "who": "Cee",
+  "place": "home",
+  "tag": "suspicious",
+  "text": "Especially me? Jean, sit down. Start from the beginning."
+ },
+ {
+  "n": 8,
+  "who": "Jean",
+  "place": "home",
+  "tag": "proudly",
+  "text": "Never. My mouth is a bank vault."
+ },
+ {
+  "n": 9,
+  "who": "Cee",
+  "place": "home",
+  "tag": "laughs",
+  "text": "Your mouth? You announced my surprise birthday party to me. Twice!"
+ },
+ {
+  "n": 10,
+  "who": "Cee",
+  "place": "kitchen",
+  "tag": "sweetly",
+  "text": "My queen, I bought you hot suya, with extra onions. Now, about that secret."
+ },
+ {
+  "n": 11,
+  "who": "Jean",
+  "place": "kitchen",
+  "tag": "smug",
+  "text": "The suya may enter. The question may not."
+ },
+ {
+  "n": 12,
+  "who": "Cee",
+  "place": "kitchen",
+  "tag": "pleading",
+  "text": "Just the first letter. One small letter!"
+ },
+ {
+  "n": 13,
+  "who": "Jean",
+  "place": "kitchen",
+  "tag": "struggling",
+  "text": "Stop it, Cee! It is already climbing up my throat!"
+ },
+ {
+  "n": 14,
+  "who": "Cee",
+  "place": "bed",
+  "tag": "whispers",
+  "text": "Jean, are you asleep? If the secret is about me, snore twice."
+ },
+ {
+  "n": 15,
+  "who": "Jean",
+  "place": "bed",
+  "tag": "sleepily",
+  "text": "Snore. Snore. Snore."
+ },
+ {
+  "n": 16,
+  "who": "Cee",
+  "place": "bed",
+  "tag": "panicked",
+  "text": "Three? What does three mean?"
+ },
+ {
+  "n": 17,
+  "who": "Cee",
+  "place": "plan",
+  "tag": "slyly",
+  "text": "Every evening, she tells that balcony flower everything. So tonight, I am the flower."
+ },
+ {
+  "n": 18,
+  "who": "Jean",
+  "place": "balcony",
+  "tag": "whispers",
+  "text": "My dear flower, only you can keep a secret. Listen."
+ },
+ {
+  "n": 19,
+  "who": "Jean",
+  "place": "balcony",
+  "tag": "giggling",
+  "text": "The whole estate has a group chat. The name is, Hide, Cee Is Coming."
+ },
+ {
+  "n": 20,
+  "who": "Jean",
+  "place": "balcony",
+  "tag": "laughing",
+  "text": "Because he borrows everything and returns nothing! The ladder. The blender. One man's left slipper!"
+ },
+ {
+  "n": 21,
+  "who": "Cee",
+  "place": "balcony",
+  "tag": "angry",
+  "text": "That slipper was an emergency!"
+ },
+ {
+  "n": 22,
+  "who": "Jean",
+  "place": "balcony",
+  "tag": "shocked",
+  "text": "Wait. Why is this flower wearing my husband's shoes?"
+ },
+ {
+  "n": 23,
+  "who": "Cee",
+  "place": "balcony",
+  "tag": "nervous",
+  "text": "Because I am an imported flower."
+ },
+ {
+  "n": 24,
+  "who": "Cee",
+  "place": "after",
+  "tag": "hurt",
+  "text": "A whole group chat? About me? Jean, who is the admin?"
+ },
+ {
+  "n": 25,
+  "who": "Jean",
+  "place": "after",
+  "tag": "nervous laugh",
+  "text": "Admin? My love, let us not focus on small, small details."
+ },
+ {
+  "n": 26,
+  "who": "Cee",
+  "place": "after",
+  "tag": "shocked",
+  "text": "Jean! You are the admin?"
+ },
+ {
+  "n": 27,
+  "who": "Jean",
+  "place": "after",
+  "tag": "defensive",
+  "text": "You borrowed my own frying pan, and then you lent it back to me!"
+ },
+ {
+  "n": 28,
+  "who": "Jean",
+  "place": "lamp",
+  "tag": "whispers",
+  "text": "My dear lamp, flowers cannot be trusted. Today he returned everything. To all the wrong houses."
+ },
+ {
+  "n": 29,
+  "who": "Cee",
+  "place": "lamp",
+  "tag": "whispers",
+  "text": "Which wrong houses?"
+ },
+ {
+  "n": 30,
+  "who": "Jean",
+  "place": "lamp",
+  "tag": "playful",
+  "text": "Hmm. So, my people, can you keep a secret? Yes, or no?"
+ }
+]
