@@ -14,12 +14,13 @@ if [ -z "$bot" ] && [ "$ss" != "-" ]; then bot="FULL VIDEO ON YOUTUBE - LINK IN 
 cut=()
 [ "$ss" != "-" ] && cut+=(-ss "$ss")
 [ "$to" != "-" ] && cut+=(-to "$to")
-esc() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e "s/'/\\\\'/g" -e 's/:/\\:/g' -e 's/%/\\%/g'; }
-T1=$(esc "$t1"); T2=$(esc "$t2"); B=$(esc "$bot")
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+printf '%s' "$t1" > "$tmp/t1"; printf '%s' "$t2" > "$tmp/t2"; printf '%s' "$bot" > "$tmp/b"
+T1="$tmp/t1"; T2="$tmp/t2"; B="$tmp/b"
 fc="[0:v]split=2[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=30:3,eq=brightness=-0.35[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2-60[v0]"
-fc="$fc;[v0]drawtext=fontfile='$font':text='$T1':fontsize=96:fontcolor=0xF3F1E7:borderw=6:bordercolor=black@0.6:x=(w-tw)/2:y=330"
-fc="$fc,drawtext=fontfile='$font':text='$T2':fontsize=110:fontcolor=0xF4D35E:borderw=6:bordercolor=black@0.6:x=(w-tw)/2:y=450"
-[ -n "$bot" ] && fc="$fc,drawtext=fontfile='$font':text='$B':fontsize=58:fontcolor=white:box=1:boxcolor=0xE2574C:boxborderw=22:x=(w-tw)/2:y=1380"
+fc="$fc;[v0]drawtext=fontfile='$font':textfile='$T1':expansion=none:fontsize=96:fontcolor=0xF3F1E7:borderw=6:bordercolor=black@0.6:x=(w-tw)/2:y=330"
+fc="$fc,drawtext=fontfile='$font':textfile='$T2':expansion=none:fontsize=110:fontcolor=0xF4D35E:borderw=6:bordercolor=black@0.6:x=(w-tw)/2:y=450"
+[ -n "$bot" ] && fc="$fc,drawtext=fontfile='$font':textfile='$B':expansion=none:fontsize=58:fontcolor=white:box=1:boxcolor=0xE2574C:boxborderw=22:x=(w-tw)/2:y=1380"
 fc="$fc[v]"
 ffmpeg -v error -y "${cut[@]}" -i "$in" -filter_complex "$fc" -map "[v]" -map 0:a? \
   -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -r 30 -c:a aac -b:a 160k -ar 48000 -movflags +faststart "$out"
