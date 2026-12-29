@@ -74,3 +74,8 @@ Episode 3, "He Gave Our Christmas Chicken a NAME… Now Nobody Can Cook Him" (Ce
 - **Jean & Cee: Married Life 😂**: episodes mainly about the couple.
 - **Kids & Siblings 👧👦**: Tobi and Ada episodes.
 - **Holiday Specials 🎉**: Christmas, New Year, Easter, Sallah and other holiday episodes.
+
+## Instagram version (every episode)
+- Make `episodes/epNN-slug/instagram.mp4` with `bash tools/insta.sh episodes/epNN-slug/final.mp4 episodes/epNN-slug/instagram.mp4 "LINE 1" "LINE 2" - -` (the whole episode; two short title lines in capitals, at most about 24 characters each, e.g. "HE SAID HOUSEWORK" / "IS EASY 😂" without emoji). Episodes must stay under 3 minutes so they fit Instagram Reels.
+- In youtube.md add an **Instagram caption**: 2 lines, a question ("Team Jean or Team Cee?"), "More on YouTube, link in bio", 5–8 relevant hashtags starting #FamilyStyleFunnies.
+- Send instagram.mp4 with the other files.
