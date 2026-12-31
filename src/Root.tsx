@@ -16,6 +16,9 @@ import {Trailer, TRAILER_FRAMES} from './episodes/trailer/Trailer';
 import {Ep07, EP07_FRAMES} from './episodes/ep07/Ep07';
 import {Ep07Thumb} from './thumbs/Ep07Thumb';
 
+import {Ep08, EP08_FRAMES} from './episodes/ep08/Ep08';
+import {Ep08Thumb} from './thumbs/Ep08Thumb';
+
 export const Root: React.FC = () => (
 	<>
 		<Composition id="Ep02" component={Ep02} durationInFrames={DURATION_FRAMES} fps={30} width={1920} height={1080} />
@@ -33,6 +36,8 @@ export const Root: React.FC = () => (
 		<Composition id="Ep06Thumb" component={Ep06Thumb} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="Ep07" component={Ep07} durationInFrames={EP07_FRAMES} fps={30} width={1920} height={1080} />
 		<Composition id="Ep07Thumb" component={Ep07Thumb} durationInFrames={1} fps={30} width={1920} height={1080} />
+		<Composition id="Ep08" component={Ep08} durationInFrames={EP08_FRAMES} fps={30} width={1920} height={1080} />
+		<Composition id="Ep08Thumb" component={Ep08Thumb} durationInFrames={1} fps={30} width={1920} height={1080} />
 		<Composition id="Trailer" component={Trailer} durationInFrames={TRAILER_FRAMES} fps={30} width={1920} height={1080} />
 	</>
 );

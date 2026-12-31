@@ -1,0 +1,247 @@
+[
+ {
+  "n": 1,
+  "who": "Cee",
+  "place": "cold",
+  "tag": "panicked",
+  "text": "Wait, wait, wait! Before I answer, let me pay first!"
+ },
+ {
+  "n": 2,
+  "who": "Jean",
+  "place": "home",
+  "tag": "firmly",
+  "text": "New year, new rule. Nobody lies in this house again. One lie, one thousand naira, inside this jar."
+ },
+ {
+  "n": 3,
+  "who": "Cee",
+  "place": "home",
+  "tag": "confident",
+  "text": "Easy! I have never told a lie in my life."
+ },
+ {
+  "n": 4,
+  "who": "Jean",
+  "place": "home",
+  "tag": "sweetly",
+  "text": "One thousand naira, please."
+ },
+ {
+  "n": 5,
+  "who": "Cee",
+  "place": "home",
+  "tag": "shocked",
+  "text": "Already? The jar is still new!"
+ },
+ {
+  "n": 6,
+  "who": "Cee",
+  "place": "home",
+  "tag": "casually",
+  "text": "Hello? My brother! I am already on the road. Serious traffic!"
+ },
+ {
+  "n": 7,
+  "who": "Jean",
+  "place": "home",
+  "tag": "flatly",
+  "text": "Cee. You are standing in front of the sofa."
+ },
+ {
+  "n": 8,
+  "who": "Cee",
+  "place": "home",
+  "tag": "defensive",
+  "text": "Okay, okay. One small lie."
+ },
+ {
+  "n": 9,
+  "who": "Jean",
+  "place": "home",
+  "tag": "counting",
+  "text": "On the road, one. Traffic, two. And that man is not your brother. Three."
+ },
+ {
+  "n": 10,
+  "who": "Jean",
+  "place": "kitchen",
+  "tag": "excited",
+  "text": "I invented a new soup! Be honest. How is it?"
+ },
+ {
+  "n": 11,
+  "who": "Cee",
+  "place": "kitchen",
+  "tag": "panicked",
+  "text": "Wait, wait, wait! Before I answer, let me pay first!"
+ },
+ {
+  "n": 12,
+  "who": "Jean",
+  "place": "kitchen",
+  "tag": "offended",
+  "text": "Pay for what? You have not said anything!"
+ },
+ {
+  "n": 13,
+  "who": "Cee",
+  "place": "kitchen",
+  "tag": "nervous",
+  "text": "I am paying in advance. The soup is delicious. The soup is wonderful. Keep the change."
+ },
+ {
+  "n": 14,
+  "who": "Cee",
+  "place": "lunch",
+  "tag": "defeated",
+  "text": "Twelve o'clock, and my wallet is empty. New plan. A man who does not talk cannot lie."
+ },
+ {
+  "n": 15,
+  "who": "Jean",
+  "place": "lunch",
+  "tag": "suspicious",
+  "text": "Tape? Fine. Just nod. Are you happy that my mother is coming to stay for three months?"
+ },
+ {
+  "n": 16,
+  "who": "Jean",
+  "place": "lunch",
+  "tag": "smug",
+  "text": "Nodding is also a lie. One thousand naira."
+ },
+ {
+  "n": 17,
+  "who": "Cee",
+  "place": "lunch",
+  "tag": "shouting",
+  "text": "Three months?"
+ },
+ {
+  "n": 18,
+  "who": "Jean",
+  "place": "lunch",
+  "tag": "laughs",
+  "text": "Relax! She is not coming. I only said it to test you."
+ },
+ {
+  "n": 19,
+  "who": "Cee",
+  "place": "lunch",
+  "tag": "slowly, realizing",
+  "text": "So, you lied."
+ },
+ {
+  "n": 20,
+  "who": "Jean",
+  "place": "lunch",
+  "tag": "nervous",
+  "text": "That was not a lie. That was an exam."
+ },
+ {
+  "n": 21,
+  "who": "Cee",
+  "place": "wardrobe",
+  "tag": "slyly",
+  "text": "Jean, these red shoes. Are they new?"
+ },
+ {
+  "n": 22,
+  "who": "Jean",
+  "place": "wardrobe",
+  "tag": "nervous laugh",
+  "text": "These old things? I have had them for years!"
+ },
+ {
+  "n": 23,
+  "who": "Cee",
+  "place": "wardrobe",
+  "tag": "gleeful",
+  "text": "The price tag is still talking. And this is the only new pair?"
+ },
+ {
+  "n": 24,
+  "who": "Jean",
+  "place": "wardrobe",
+  "tag": "nervous",
+  "text": "The only one. I swear."
+ },
+ {
+  "n": 25,
+  "who": "Jean",
+  "place": "wardrobe",
+  "tag": "sheepish",
+  "text": "Do you accept bank transfer?"
+ },
+ {
+  "n": 26,
+  "who": "Cee",
+  "place": "night",
+  "tag": "exhausted",
+  "text": "Fifty-eight thousand naira. We are very honest, and we are very broke."
+ },
+ {
+  "n": 27,
+  "who": "Jean",
+  "place": "night",
+  "tag": "sweetly",
+  "text": "You take the money, my love. I don't even want it."
+ },
+ {
+  "n": 28,
+  "who": "Cee",
+  "place": "night",
+  "tag": "sweetly",
+  "text": "No, no, you take it. Money means nothing to me."
+ },
+ {
+  "n": 29,
+  "who": "Jean",
+  "place": "night",
+  "tag": "sighs",
+  "text": "One thousand each."
+ },
+ {
+  "n": 30,
+  "who": "Cee",
+  "place": "night",
+  "tag": "pleading",
+  "text": "Jean, please, cancel this rule. I miss our lies."
+ },
+ {
+  "n": 31,
+  "who": "Jean",
+  "place": "night",
+  "tag": "softly",
+  "text": "Me too. Cee, you are a wonderful singer."
+ },
+ {
+  "n": 32,
+  "who": "Cee",
+  "place": "night",
+  "tag": "lovingly",
+  "text": "And your new soup? I could eat it every day."
+ },
+ {
+  "n": 33,
+  "who": "Jean",
+  "place": "night",
+  "tag": "excited",
+  "text": "Really? Good! There is a full pot left!"
+ },
+ {
+  "n": 34,
+  "who": "Cee",
+  "place": "night",
+  "tag": "panicked",
+  "text": "Wait! Where is the jar? Let me pay!"
+ },
+ {
+  "n": 35,
+  "who": "Jean",
+  "place": "night",
+  "tag": "playful",
+  "text": "Tell us in one word. In marriage, honest or peaceful?"
+ }
+]

@@ -539,3 +539,60 @@ export const Blanket: React.FC = () => (
 		<path d="M440 1080 L440 950 L1480 950 L1480 1080" fill="#8A5A3C" stroke={K} strokeWidth={S} />
 	</Svg>
 );
+
+// ── DRESSING CORNER: Jean's big wardrobe on the right (doors 0 shut → 1 burst open). Door opening spans x 1120–1620, y 190–880. ──
+export const DressingCorner: React.FC<{open?: number}> = ({open = 0}) => (
+	<Svg>
+		<rect width={1920} height={1080} fill="#F4CFC0" />
+		{Array.from({length: 12}).map((_, i) => <circle key={i} cx={70 + i * 165} cy={i % 2 ? 130 : 210} r={13} fill="#EDBBA8" />)}
+		<rect y={900} width={1920} height={180} fill="#A97B55" />
+		<rect y={884} width={1920} height={18} fill="#FBF6EC" stroke={K} strokeWidth={S} />
+		<ellipse cx={620} cy={985} rx={500} ry={56} fill="#7E5FA8" stroke={K} strokeWidth={S} />
+		<ellipse cx={620} cy={985} rx={420} ry={40} fill="none" stroke="#F4D35E" strokeWidth={7} />
+		{/* mirror */}
+		<ellipse cx={210} cy={450} rx={120} ry={200} fill="#C99A55" stroke={K} strokeWidth={S} />
+		<ellipse cx={210} cy={450} rx={96} ry={174} fill="#CFEAF5" stroke={K} strokeWidth={4} />
+		<path d="M160 400 L220 320 M170 470 L260 350" stroke="#fff" strokeWidth={12} strokeLinecap="round" />
+		<path d="M210 650 L210 880 M130 886 L290 886" stroke={K} strokeWidth={16} strokeLinecap="round" />
+		{/* wardrobe */}
+		<rect x={1090} y={150} width={560} height={742} rx={10} fill="#6B8FA8" stroke={K} strokeWidth={S} />
+		<path d="M1070 160 L1670 160 L1640 112 L1100 112 Z" fill="#82A7C0" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+		<rect x={1120} y={190} width={500} height={690} fill="#33465A" stroke={K} strokeWidth={S} />
+		{[0, 1].map((d) => {
+			const w = 250 * (1 - 1.5 * open), x0 = d ? 1620 : 1120, x1 = d ? 1620 - w : 1120 + w, k = 26 * open;
+			return <g key={d}><path d={`M${x0} 190 L${x1} ${190 - k} L${x1} ${880 + k} L${x0} 880 Z`} fill="#82A7C0" stroke={K} strokeWidth={S} strokeLinejoin="round" />{open < 0.3 && <><rect x={d ? 1395 : 1145} y={225} width={200} height={280} fill="none" stroke="#6B8FA8" strokeWidth={8} /><rect x={d ? 1395 : 1145} y={560} width={200} height={280} fill="none" stroke="#6B8FA8" strokeWidth={8} /><circle cx={d ? 1388 : 1352} cy={535} r={11} fill="#F4D35E" stroke={K} strokeWidth={4} /></>}</g>;
+		})}
+	</Svg>
+);
+
+// ── DINING ROOM at night. `DiningTable` goes in front of the characters; its top edge is at y = 730. ──
+export const Dining: React.FC<{t?: number}> = ({t = 0}) => (
+	<Svg>
+		<rect width={1920} height={1080} fill="#8DB79C" />
+		<rect y={620} width={1920} height={264} fill="#F7EEDC" stroke={K} strokeWidth={S} />
+		{Array.from({length: 13}).map((_, i) => <path key={i} d={`M${i * 150 + 60} 624 L${i * 150 + 60} 884`} stroke="#E3D7BD" strokeWidth={6} />)}
+		<rect y={884} width={1920} height={200} fill="#8F6B4A" stroke={K} strokeWidth={S} />
+		{/* window with fireworks */}
+		<rect x={700} y={120} width={520} height={370} fill="#232B52" stroke={K} strokeWidth={S} />
+		{[[800, 230, '#F4D35E', 0], [1090, 210, '#F27BA6', 0.9], [950, 330, '#8FE0EA', 1.7]].map(([x, y, c, o]: any) => {
+			const p = ((t + o) / 2.6) % 1, r = 74 * Math.min(1, p * 2.2);
+			return p < 0.75 ? <g key={x} opacity={p < 0.5 ? 1 : 1 - (p - 0.5) * 4}>{Array.from({length: 10}).map((_, i) => { const a = (i / 10) * Math.PI * 2; return <path key={i} d={`M${x + Math.cos(a) * r * 0.5} ${y + Math.sin(a) * r * 0.5} L${x + Math.cos(a) * r} ${y + Math.sin(a) * r}`} stroke={c} strokeWidth={8} strokeLinecap="round" />; })}</g> : null;
+		})}
+		<path d="M702 440 L780 440 L780 400 L850 400 L850 450 L960 450 L960 410 L1050 410 L1050 440 L1130 440 L1130 420 L1218 420 L1218 488 L702 488 Z" fill="#141935" />
+		<path d="M960 120 L960 490 M700 300 L1220 300" stroke="#fff" strokeWidth={12} />
+		<rect x={700} y={120} width={520} height={370} fill="none" stroke={K} strokeWidth={S} />
+		<rect x={680} y={486} width={560} height={26} rx={6} fill="#fff" stroke={K} strokeWidth={S} />
+		{/* plates on the wall, cabinet */}
+		{[[330, 250], [470, 340], [310, 430]].map(([x, y]) => <g key={y}><circle cx={x} cy={y} r={58} fill="#fff" stroke={K} strokeWidth={S} /><circle cx={x} cy={y} r={36} fill="none" stroke="#3E6FB0" strokeWidth={7} /></g>)}
+		<rect x={1480} y={230} width={300} height={660} fill="#A06B48" stroke={K} strokeWidth={S} />
+		{[0, 1, 2].map((r) => <g key={r}><rect x={1505} y={255 + r * 150} width={250} height={130} fill="#6E4630" stroke={K} strokeWidth={4} />{[0, 1, 2].map((c) => <rect key={c} x={1525 + c * 76} y={325 + r * 150} width={56} height={56} rx={12} fill={['#F4D35E', '#F7EEDC', '#E2574C'][(r + c) % 3]} stroke={K} strokeWidth={4} />)}</g>)}
+	</Svg>
+);
+export const DiningTable: React.FC = () => (
+	<Svg>
+		<path d="M440 780 L440 1080 M1480 780 L1480 1080" stroke={K} strokeWidth={46} /><path d="M440 780 L440 1080 M1480 780 L1480 1080" stroke="#8A5A3C" strokeWidth={36} />
+		<path d="M380 775 L1540 775 L1540 880 Q1467 920 1395 880 Q1322 920 1250 880 Q1177 920 1105 880 Q1032 920 960 880 Q887 920 815 880 Q742 920 670 880 Q597 920 525 880 Q452 920 380 880 Z" fill="#E2574C" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+		<path d="M420 730 L1500 730 L1545 780 L375 780 Z" fill="#F0776C" stroke={K} strokeWidth={S} strokeLinejoin="round" />
+		{Array.from({length: 8}).map((_, i) => <circle key={i} cx={452 + i * 145} cy={835} r={17} fill="#FFFDF4" />)}
+	</Svg>
+);
