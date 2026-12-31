@@ -63,8 +63,19 @@ YouTube's "inauthentic content" rule (July 2026: generic or repetitive; unsatisf
 
 ## 6. Save + report
 - Commit everything (not node_modules/venv/out, not the big render) and push to `main`; retry on network errors.
-- Send `final.mp4`, `thumbnail.jpg` and `youtube.md` with SendUserFile.
+- Send `final.mp4`, `thumbnail.jpg` and `youtube.md` with SendUserFile (plus the Short's files, see "Short" below).
 - Final message in plain words: the title, a one-line idea of the story, the GitHub link to the episode folder, and "ready for you to upload". If anything failed, say exactly what and stop.
+
+## Short (every episode, vertical, made after the episode)
+Owner's decision, 31 Dec 2026: Shorts bring about 70% of views on our football channel, so every episode also gets **one vertical YouTube Short**. It is a **new mini-gag, never a cut-down** of the episode (YouTube treats cut-downs as repetitive). Same rules as episodes: **Jean & Cee only**, not made for kids, no schedule mentioned.
+- **Story:** 25–40 s, 6–9 lines, **at most 500 spoken characters**. A tiny stand-alone joke from the same world/theme as today's episode (a different situation, not a scene from it). The first line is already the conflict (first 2 s decide everything); the punchline lands in the last 3 s and, if possible, loops back to line 1. No end card longer than 1.5 s.
+- **Files:** `episodes/epNN-slug/short/` with its own `script.json`, `voice/`, `timings.json` (align with `tools/align.py episodes/epNN-slug/short`), `final.mp4`, `thumbnail.jpg`. Voices go to `public/epNNs/voice/`.
+- **Build:** `src/episodes/epNN/EpNNShort.tsx`, composition `EpNNShort` at **1080×1920**. Draw the normal 1920×1080 scene inside `<VFrame fx={...}>` from the engine (fills the height; `fx` = stage x to centre on). Keep Jean and Cee **within ~520 px of each other** so both fit, or move `fx` to the speaker for single shots. Draw `<Captions tl t bottom={430} maxW={960} />` outside VFrame, and a short top title (≤4 words) only in the first 2 s. Look at 4–5 stills before rendering.
+- **Render:** `npx remotion render src/index.ts EpNNShort episodes/epNN-slug/short/short.mp4 --concurrency=4`, then `bash tools/finish.sh` the same way → `short/final.mp4`.
+- **Thumbnail** 1080×1920 (`EpNNShortThumb`): big text ≤4 words at the top, Jean & Cee big, bright background → `short/thumbnail.jpg`.
+- **youtube.md** (in `short/`): "Upload as a Short", title ≤60 characters ending `#Shorts`, 2-line description, 3–5 hashtags starting #FamilyStyleFunnies and ending #Shorts, a pinned comment (one-word question), and "Related video: set today's episode". Playlist: All Episodes 📺 is for episodes only; Shorts go in none.
+- Shorts are vertical already, so the same `short/final.mp4` is the Instagram Reel; add an Instagram caption line.
+- Send `short/final.mp4`, `short/thumbnail.jpg` and `short/youtube.md` with the episode files. If usage or characters run short, skip the Short, never the episode.
 
 ## Note: episode 3 (not in the repo)
 Episode 3, "He Gave Our Christmas Chicken a NAME… Now Nobody Can Cook Him" (Cee names the Christmas chicken "Chairman"), was made on 20 Dec 2026 but could not be saved here. Episode 4 (Championship Man, Man United) is in the repo. Number new episodes from ep09 (ep05 "Daddy Has Sold You", ep06 "Swap Day", ep07 "The Flower Knows" and ep08 "The Lie Jar" are in the repo) and do not repeat these stories. The channel trailer (`episodes/trailer-welcome`) is done; do not make it again.

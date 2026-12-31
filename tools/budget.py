@@ -26,7 +26,7 @@ import json
 import subprocess
 import sys
 
-CAPS = {"fsf": 2400, "long": 10000, "pundit": 5000, "short": 2000, "trend": 2000}
+CAPS = {"fsf": 2900, "long": 10000, "pundit": 5000, "short": 2000, "trend": 2000}
 FSF_DAYS = (2, 4)  # Wed, Fri
 MAIN = {0: CAPS["long"], 3: CAPS["pundit"]}  # Mon long video, Thu preview
 

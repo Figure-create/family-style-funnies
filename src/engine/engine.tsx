@@ -167,15 +167,15 @@ export const Actor: React.FC<{who: Who; s: CastState; mouth: number; t: number; 
 export const NAME_COLOR: Record<Who, string> = {Jean: '#9B85BD', Cee: '#3F8A33', Trader: '#E8762D', Gateman: '#2C3E6B', Tobi: '#D9741A', Ada: '#D45A88'};
 
 // Captions with the word being spoken highlighted.
-export const Captions: React.FC<{tl: Timeline; t: number; gap?: number}> = ({tl, t, gap = 0.3}) => {
+export const Captions: React.FC<{tl: Timeline; t: number; gap?: number; bottom?: number; maxW?: number}> = ({tl, t, gap = 0.3, bottom = 46, maxW = 1500}) => {
 	const clean = useContext(Clean);
 	const l = currentLine(tl, t);
 	if (clean || !l || t > l.end + gap || t < l.start - 0.05) return null;
 	const text = l.text.split(' ');
 	let wi = 0;
 	return (
-		<div style={{position: 'absolute', left: 0, right: 0, bottom: 46, display: 'flex', justifyContent: 'center'}}>
-			<div style={{maxWidth: 1500, background: 'rgba(255,255,255,0.96)', border: `5px solid ${K}`, borderRadius: 26, padding: '16px 30px 18px', display: 'flex', gap: 18, alignItems: 'flex-start', boxShadow: '0 8px 0 rgba(0,0,0,.25)'}}>
+		<div style={{position: 'absolute', left: 0, right: 0, bottom, display: 'flex', justifyContent: 'center'}}>
+			<div style={{maxWidth: maxW, background: 'rgba(255,255,255,0.96)', border: `5px solid ${K}`, borderRadius: 26, padding: '16px 30px 18px', display: 'flex', gap: 18, alignItems: 'flex-start', boxShadow: '0 8px 0 rgba(0,0,0,.25)'}}>
 				<span style={{flexShrink: 0, background: NAME_COLOR[l.who], color: '#fff', fontFamily: 'Fredoka, Arial Rounded MT Bold, sans-serif', fontWeight: 700, fontSize: 34, padding: '4px 16px', borderRadius: 14, border: `3px solid ${K}`, marginTop: 2}}>
 					{l.who === 'Gateman' ? 'Mr Bayo' : l.who}
 				</span>
@@ -213,3 +213,19 @@ export const PlaceLabel: React.FC<{tl: Timeline; t: number; names: Record<string
 
 // A cartoon pop-in scale for overlays: 0 → overshoot → 1.
 export const popIn = (p: number) => (p <= 0 ? 0 : p >= 1 ? 1 : p < 0.6 ? (p / 0.6) * 1.18 : 1.18 - ((p - 0.6) / 0.4) * 0.18);
+
+// ── Vertical Shorts (1080×1920) ────────────────────────────────────────────
+// Puts a normal 1920×1080 stage into a vertical frame: scaled so the stage fills the height,
+// and slid sideways so stage x = fx sits in the middle. Draw captions OUTSIDE the frame with
+// <Captions tl t bottom={430} maxW={960} /> (clear of the Shorts buttons and caption bar). Keep the cast within ~520 px of each
+// other in Shorts staging so both fit; move fx to the speaker for singles.
+export const VSCALE = 1920 / 1080;
+export const VFrame: React.FC<{fx: number; children: React.ReactNode}> = ({fx, children}) => {
+	const half = 1080 / 2 / VSCALE; // visible half-width in stage pixels (~304)
+	const cx = Math.max(half, Math.min(1920 - half, fx));
+	return (
+		<div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#000'}}>
+			<div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transformOrigin: '0 0', transform: `translateX(${540 - cx * VSCALE}px) scale(${VSCALE})`}}>{children}</div>
+		</div>
+	);
+};
