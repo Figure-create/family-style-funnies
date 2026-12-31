@@ -173,7 +173,7 @@ const Head: React.FC<{c?: string; children: React.ReactNode}> = ({c = red, child
 
 const Cards: React.FC<{t: number}> = ({t}) => (
 	<>
-		<Pop t={t} a={A(2, 'One', 1)} b={E(2, 0.3)} right={90} top={70} rot={3}><div style={{...card, padding: '16px 44px', textAlign: 'center', background: '#F4D35E'}}><Head>HOUSE RULE</Head><div style={{fontSize: 76, fontWeight: 700, lineHeight: 1.1}}>1 lie = {t >= A(2, 'thousand') ? '₦1,000' : '…'}</div></div></Pop>
+		<Pop t={t} a={A(2, 'One', 1)} b={E(2, 0.3)} left={690} top={60} rot={2}><div style={{...card, padding: '16px 44px', textAlign: 'center', background: '#F4D35E'}}><Head>HOUSE RULE</Head><div style={{fontSize: 76, fontWeight: 700, lineHeight: 1.1}}>1 lie = {t >= A(2, 'thousand') ? '₦1,000' : '…'}</div></div></Pop>
 		<Pop t={t} a={A(3, 'never')} b={A(4) + 0.3} left={90} top={80} rot={-3}><div style={{...card, padding: '14px 40px', fontSize: 60}}>Lies told today: <b style={{color: red}}>{t >= A(3, 'life') ? 1 : 0}</b></div></Pop>
 		<Pop t={t} a={A(6, 'road')} b={E(7, 0.25)} left={80} top={70} rot={-3}><div style={{...card, padding: '14px 36px'}}><Head c="#3E6FB0">CEE'S LOCATION</Head><Row on>Says: <b>on the road</b></Row><Row on={t >= A(7, 'front')}>Map says: <b style={{color: red}}>carpet</b></Row></div></Pop>
 		<Pop t={t} a={A(9, 'one')} b={E(9, 0.4)} left={80} top={60} rot={-3}><div style={{...card, padding: '14px 40px'}}><Head>RECEIPT</Head><Row on>"On the road" <b>₦1,000</b></Row><Row on={t >= A(9, 'two')}>"Traffic" <b>₦1,000</b></Row><Row on={t >= A(9, 'Three')}>"My brother" <b>₦1,000</b></Row></div></Pop>
