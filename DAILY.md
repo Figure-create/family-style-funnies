@@ -61,7 +61,7 @@ YouTube's "inauthentic content" rule (July 2026: generic or repetitive; unsatisf
 ## 5. Render + package
 - `npx remotion render src/index.ts EpNN episodes/epNN-slug/epNN-slug.mp4 --concurrency=4`, then `bash tools/finish.sh episodes/epNN-slug/epNN-slug.mp4` → `final.mp4`.
 - Thumbnail like `src/thumbs/Ep02Thumb.tsx` (big bold text ≤4 words, two characters, bright burst background; draw ₦ with the Naira helper) → `episodes/epNN-slug/thumbnail.jpg`. Look at it.
-- `episodes/epNN-slug/youtube.md`: title (short, catchy, emoji, does not give away the ending), short description (no spoilers, subscribe line WITHOUT any schedule: never say "every day"/"daily" or name days, 5 hashtags), tags. Add a **pinned comment** line for the owner (the same easy question, e.g. "Team Jean or Team Cee? 👇") and an end-screen tip (link the previous episode + Subscribe).
+- `episodes/epNN-slug/youtube.md`: title (**SHORT: at most 40 characters including emoji, about 4–7 words, one or two emoji**; catchy, does not give away the ending; e.g. "Who Ate the Meat? 🍖😂", "₦1,000 Per Lie 🫙😂". Owner's rule, 2 Jan 2027; past titles stay as they are), short description (no spoilers, subscribe line WITHOUT any schedule: never say "every day"/"daily" or name days, 5 hashtags), tags. Add a **pinned comment** line for the owner (the same easy question, e.g. "Team Jean or Team Cee? 👇") and an end-screen tip (link the previous episode + Subscribe).
 
 ## 6. Save + report
 - Commit everything (not node_modules/venv/out, not the big render) and push to `main`; retry on network errors.
@@ -75,7 +75,7 @@ Owner's decision, 31 Dec 2026: Shorts bring about 70% of views on our football c
 - **Build:** `src/episodes/epNN/EpNNShort.tsx`, composition `EpNNShort` at **1080×1920**. Draw the normal 1920×1080 scene inside `<VFrame fx={...}>` from the engine (fills the height; `fx` = stage x to centre on). Keep Jean and Cee **within ~520 px of each other** so both fit, or move `fx` to the speaker for single shots. Draw `<Captions tl t bottom={430} maxW={960} />` outside VFrame, and a short top title (≤4 words) only in the first 2 s. Look at 4–5 stills before rendering.
 - **Render:** `npx remotion render src/index.ts EpNNShort episodes/epNN-slug/short/short.mp4 --concurrency=4`, then `bash tools/finish.sh` the same way → `short/final.mp4`.
 - **Thumbnail** 1080×1920 (`EpNNShortThumb`): big text ≤4 words at the top, Jean & Cee big, bright background → `short/thumbnail.jpg`.
-- **youtube.md** (in `short/`): "Upload as a Short", title ≤60 characters ending `#Shorts`, 2-line description, 3–5 hashtags starting #FamilyStyleFunnies and ending #Shorts, a pinned comment (one-word question), and "Related video: set today's episode". Playlist: All Episodes 📺 is for episodes only; Shorts go in none.
+- **youtube.md** (in `short/`): "Upload as a Short", title **at most 35 characters before ` #Shorts`** (e.g. "Padlock on the Fridge?! 🔒😂 #Shorts"), 2-line description, 3–5 hashtags starting #FamilyStyleFunnies and ending #Shorts, a pinned comment (one-word question), and "Related video: set today's episode". Playlist: All Episodes 📺 is for episodes only; Shorts go in none.
 - Shorts are vertical already, so the same `short/final.mp4` is the Instagram Reel; add an Instagram caption line.
 - Send `short/final.mp4`, `short/thumbnail.jpg` and `short/youtube.md` with the episode files. If usage or characters run short, skip the Short, never the episode.
 
