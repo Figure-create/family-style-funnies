@@ -1,0 +1,51 @@
+[
+ {
+  "n": 1,
+  "who": "Jean",
+  "place": "fridge",
+  "tag": "angry",
+  "text": "Cee! Why is there a padlock on my fridge?"
+ },
+ {
+  "n": 2,
+  "who": "Cee",
+  "place": "fridge",
+  "tag": "proudly",
+  "text": "You told me to do it! You said, don't let me eat at night."
+ },
+ {
+  "n": 3,
+  "who": "Jean",
+  "place": "fridge",
+  "tag": "coldly",
+  "text": "That was Morning Jean. You are talking to Night Jean."
+ },
+ {
+  "n": 4,
+  "who": "Cee",
+  "place": "fridge",
+  "tag": "nervous",
+  "text": "Morning Jean said you would say that."
+ },
+ {
+  "n": 5,
+  "who": "Jean",
+  "place": "fridge",
+  "tag": "sweetly",
+  "text": "My love, did she say anything about sharing the cake with you?"
+ },
+ {
+  "n": 6,
+  "who": "Cee",
+  "place": "fridge",
+  "tag": "whispers",
+  "text": "The key is inside my left shoe."
+ },
+ {
+  "n": 7,
+  "who": "Jean",
+  "place": "morning",
+  "tag": "angry",
+  "text": "Cee! Who opened the padlock on my fridge?"
+ }
+]

@@ -45,6 +45,7 @@ YouTube's "inauthentic content" rule (July 2026: generic or repetitive; unsatisf
 
 ## 3. Voices + timings
 - Voices from `voices/cast.json`, model eleven_v3, emotion tag in front of the text: POST `/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128` → `voice/NN-who.mp3`.
+- Quick way: `python3 tools/voices.py episodes/epNN-slug` makes every missing clip (add line numbers for a retake).
 - Re-record a line only if it is clearly wrong; at most 2 retakes per episode.
 - Reuse the `sfx/` library. At most 1 new short sound effect per episode (`/v1/sound-generation` → `sfx/`), only if nothing in the library fits.
 - `HF_HUB_DISABLE_XET=1 PYANNOTE_METRICS_ENABLED=0 .venv-whisperx/bin/python tools/align.py episodes/epNN-slug`
@@ -54,6 +55,7 @@ YouTube's "inauthentic content" rule (July 2026: generic or repetitive; unsatisf
 - Newest model with a cold open before the title: `src/episodes/ep05/Ep05.tsx` (`buildTimeline` options `cold: 1, trim: true`; import `Audio` from the engine). Tobi and Ada work in the engine; shared props are in `src/props/props.tsx`.
 - Copy `src/episodes/ep02/Ep02.tsx` as the model to `src/episodes/epNN/EpNN.tsx`: staging per place, a beat for every sentence (pose/expression/camera/overlay timed to a word), a running visual gag, sound effects, title card with the episode title, end card. New places: add a background to `src/backgrounds/backgrounds.tsx` in the same flat style.
 - Register in `src/Root.tsx`. `npx tsc --noEmit -p .` must pass.
+- Quick stills: `node tools/stills.mjs EpNN out/stills 0.35 1 5 9 …` (times in seconds; run one at a time, never two together).
 - Render 8–10 stills across the episode and LOOK at them: characters on screen, nothing covering faces, captions readable, overlays at the right time. Fix problems before rendering.
 
 ## 5. Render + package
@@ -78,7 +80,7 @@ Owner's decision, 31 Dec 2026: Shorts bring about 70% of views on our football c
 - Send `short/final.mp4`, `short/thumbnail.jpg` and `short/youtube.md` with the episode files. If usage or characters run short, skip the Short, never the episode.
 
 ## Note: episode 3 (not in the repo)
-Episode 3, "He Gave Our Christmas Chicken a NAME… Now Nobody Can Cook Him" (Cee names the Christmas chicken "Chairman"), was made on 20 Dec 2026 but could not be saved here. Episode 4 (Championship Man, Man United) is in the repo. Number new episodes from ep09 (ep05 "Daddy Has Sold You", ep06 "Swap Day", ep07 "The Flower Knows" and ep08 "The Lie Jar" are in the repo) and do not repeat these stories. The channel trailer (`episodes/trailer-welcome`) is done; do not make it again.
+Episode 3, "He Gave Our Christmas Chicken a NAME… Now Nobody Can Cook Him" (Cee names the Christmas chicken "Chairman"), was made on 20 Dec 2026 but could not be saved here. Episode 4 (Championship Man, Man United) is in the repo. Number new episodes from ep10 (ep05 "Daddy Has Sold You", ep06 "Swap Day", ep07 "The Flower Knows", ep08 "The Lie Jar" and ep09 "The Meat Detective" are in the repo) and do not repeat these stories. The channel trailer (`episodes/trailer-welcome`) is done; do not make it again.
 
 ## Playlists (put a `**Playlist:**` line in every youtube.md, one or more of these)
 - **All Episodes 📺**: every episode, oldest first.

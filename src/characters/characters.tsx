@@ -6,7 +6,7 @@ import React from 'react';
 export const K = '#1E1A1A'; // outline colour, used everywhere
 export const OUT = 3; // outline width inside a character
 
-export type Expr = 'neutral' | 'happy' | 'smug' | 'sad' | 'annoyed' | 'shocked' | 'confused' | 'sweet' | 'angry' | 'tired';
+export type Expr = 'neutral' | 'happy' | 'smug' | 'sad' | 'annoyed' | 'shocked' | 'confused' | 'sweet' | 'angry' | 'tired' | 'asleep';
 
 type Props = {pose?: string; expr?: Expr; mouth?: number; look?: number; flip?: boolean; height: number; extra?: string};
 
@@ -92,12 +92,16 @@ export const Jean: React.FC<Props & {shoes?: 'slippers' | 'flats'}> = ({pose = '
 		bag: [L + 'L86 198', R + 'L114 198'],
 		present: [L + 'L40 170 L14 150', R + 'L160 170 L186 150'],
 		crossed: [L + 'L124 186', R + 'L76 186'],
+		sleepwalk: [L + 'L116 166 L172 158', R + 'L164 152 L206 134'],
+		offer: [L + 'L56 214', R + 'L166 156 L208 130'],
 	};
 	const [la, ra] = arms[pose] || arms.down;
 	const [lx, ly] = end(la), [rx, ry] = end(ra);
 	const px = look * 2.5;
 	const eyes =
-		expr === 'happy' || expr === 'sweet' ? (
+		expr === 'asleep' ? (
+			<path d="M79 86 Q87 95 95 86 M105 86 Q113 95 121 86 M82 92 L79 96 M118 92 L121 96" stroke={K} strokeWidth={3.5} fill="none" strokeLinecap="round" />
+		) : expr === 'happy' || expr === 'sweet' ? (
 			<path d="M80 90 Q87 82 94 90 M106 90 Q113 82 120 90" stroke={K} strokeWidth={3.5} fill="none" strokeLinecap="round" />
 		) : expr === 'shocked' || expr === 'confused' ? (
 			<>

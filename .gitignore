@@ -7,3 +7,5 @@ test/
 family-style-funnies-backup.zip
 !episodes/*/final.mp4
 !episodes/*/instagram.mp4
+
+!episodes/*/short/final.mp4

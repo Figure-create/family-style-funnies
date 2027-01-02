@@ -566,7 +566,7 @@ export const DressingCorner: React.FC<{open?: number}> = ({open = 0}) => (
 );
 
 // ── DINING ROOM at night. `DiningTable` goes in front of the characters; its top edge is at y = 730. ──
-export const Dining: React.FC<{t?: number}> = ({t = 0}) => (
+export const Dining: React.FC<{t?: number; fireworks?: boolean}> = ({t = 0, fireworks = true}) => (
 	<Svg>
 		<rect width={1920} height={1080} fill="#8DB79C" />
 		<rect y={620} width={1920} height={264} fill="#F7EEDC" stroke={K} strokeWidth={S} />
@@ -574,7 +574,7 @@ export const Dining: React.FC<{t?: number}> = ({t = 0}) => (
 		<rect y={884} width={1920} height={200} fill="#8F6B4A" stroke={K} strokeWidth={S} />
 		{/* window with fireworks */}
 		<rect x={700} y={120} width={520} height={370} fill="#232B52" stroke={K} strokeWidth={S} />
-		{[[800, 230, '#F4D35E', 0], [1090, 210, '#F27BA6', 0.9], [950, 330, '#8FE0EA', 1.7]].map(([x, y, c, o]: any) => {
+		{fireworks && [[800, 230, '#F4D35E', 0], [1090, 210, '#F27BA6', 0.9], [950, 330, '#8FE0EA', 1.7]].map(([x, y, c, o]: any) => {
 			const p = ((t + o) / 2.6) % 1, r = 74 * Math.min(1, p * 2.2);
 			return p < 0.75 ? <g key={x} opacity={p < 0.5 ? 1 : 1 - (p - 0.5) * 4}>{Array.from({length: 10}).map((_, i) => { const a = (i / 10) * Math.PI * 2; return <path key={i} d={`M${x + Math.cos(a) * r * 0.5} ${y + Math.sin(a) * r * 0.5} L${x + Math.cos(a) * r} ${y + Math.sin(a) * r}`} stroke={c} strokeWidth={8} strokeLinecap="round" />; })}</g> : null;
 		})}
@@ -594,5 +594,54 @@ export const DiningTable: React.FC = () => (
 		<path d="M380 775 L1540 775 L1540 880 Q1467 920 1395 880 Q1322 920 1250 880 Q1177 920 1105 880 Q1032 920 960 880 Q887 920 815 880 Q742 920 670 880 Q597 920 525 880 Q452 920 380 880 Z" fill="#E2574C" stroke={K} strokeWidth={S} strokeLinejoin="round" />
 		<path d="M420 730 L1500 730 L1545 780 L375 780 Z" fill="#F0776C" stroke={K} strokeWidth={S} strokeLinejoin="round" />
 		{Array.from({length: 8}).map((_, i) => <circle key={i} cx={452 + i * 145} cy={835} r={17} fill="#FFFDF4" />)}
+	</Svg>
+);
+
+// ── STORE ROOM: dark, yams and sacks on shelves, one bulb. Used as the interrogation room. ──
+export const StoreRoom: React.FC = () => (
+	<Svg>
+		<rect width={1920} height={1080} fill="#4A4560" />
+		{[0, 1, 2, 3, 4, 5].map((r) => Array.from({length: 11}).map((_, i) => <rect key={r + '-' + i} x={i * 190 - (r % 2) * 95} y={r * 150} width={182} height={142} fill={(r * 3 + i) % 4 ? '#514B69' : '#57506F'} />))}
+		<rect y={884} width={1920} height={200} fill="#2F2A40" stroke={K} strokeWidth={S} />
+		{/* shelves */}
+		{[330, 560].map((y, r) => (
+			<g key={y}>
+				<rect x={60} y={y} width={440} height={20} fill="#6E4630" stroke={K} strokeWidth={4} />
+				{[0, 1, 2, 3].map((i) => (i + r) % 2
+					? <rect key={i} x={84 + i * 104} y={y - 92} width={78} height={92} rx={10} fill={['#8C6A4A', '#5E7F92', '#9A5548', '#6D7F4F'][i]} stroke={K} strokeWidth={4} />
+					: <path key={i} d={`M${92 + i * 104} ${y} Q${78 + i * 104} ${y - 110} ${124 + i * 104} ${y - 118} Q${166 + i * 104} ${y - 110} ${154 + i * 104} ${y} Z`} fill="#8A6547" stroke={K} strokeWidth={4} />)}
+			</g>
+		))}
+		{/* sacks of rice */}
+		{[[1600, 0], [1730, 0], [1665, -170]].map(([x, dy], i) => <g key={i} transform={`translate(${x},${890 + dy})`}><path d="M0 0 Q-16 -90 10 -160 L4 -184 L126 -184 L120 -160 Q146 -90 130 0 Z" fill="#B9A98C" stroke={K} strokeWidth={S} strokeLinejoin="round" /><text x={65} y={-66} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={34} fill="#7A3B33">RICE</text></g>)}
+		<path d="M1440 130 L1570 40 M1440 70 L1620 20" stroke="#6E688A" strokeWidth={3} />
+	</Svg>
+);
+
+// ── DETECTIVE WALL: a big cork board in the passage. Board inside spans x 590–1330, y 110–560. ──
+export const BoardWall: React.FC = () => (
+	<Svg>
+		<rect width={1920} height={1080} fill="#A9C9C4" />
+		{Array.from({length: 16}).map((_, i) => <path key={i} d={`M${i * 124 + 40} 0 L${i * 124 + 40} 884`} stroke="#9DBFBA" strokeWidth={20} />)}
+		<rect y={900} width={1920} height={180} fill="#B98A5E" />
+		<rect y={884} width={1920} height={18} fill="#FBF6EC" stroke={K} strokeWidth={S} />
+		<rect x={560} y={80} width={800} height={510} rx={8} fill="#8A5A3C" stroke={K} strokeWidth={S} />
+		<rect x={590} y={110} width={740} height={450} fill="#D9AE6B" stroke={K} strokeWidth={4} />
+		{Array.from({length: 26}).map((_, i) => <circle key={i} cx={610 + ((i * 173) % 700)} cy={128 + ((i * 97) % 415)} r={4} fill="#BF9150" />)}
+		<rect x={1570} y={260} width={250} height={628} fill="#8A5A3C" stroke={K} strokeWidth={S} />
+		<circle cx={1600} cy={590} r={12} fill="#F4D35E" stroke={K} strokeWidth={4} />
+		<rect x={100} y={250} width={210} height={170} fill="#fff" stroke="#C99A55" strokeWidth={12} />
+		<path d="M110 410 L170 320 L215 370 L250 335 L300 410 Z" fill="#6FA86A" stroke={K} strokeWidth={4} />
+	</Svg>
+);
+
+// ── NIGHT TINT: lay over any indoor place (behind the characters) to make it 2 a.m. Moonlight falls from the kitchen window. ──
+export const NightTint: React.FC = () => (
+	<Svg>
+		<rect width={1920} height={1080} fill="#1B2350" opacity={0.66} />
+		<rect x={110} y={170} width={260} height={220} fill="#2C3E7B" stroke={K} strokeWidth={S} />
+		<path d="M260 225 A42 42 0 1 0 292 296 A34 34 0 1 1 260 225 Z" fill="#FFF3C4" stroke={K} strokeWidth={4} />
+		<path d="M240 170 L240 390 M110 280 L370 280" stroke="#8C9ACB" strokeWidth={8} />
+		<path d="M110 390 L370 390 L980 1080 L420 1080 Z" fill="#AFC3FF" opacity={0.13} />
 	</Svg>
 );
